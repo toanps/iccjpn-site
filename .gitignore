@@ -1,0 +1,10 @@
+# OS / editor noise
+.DS_Store
+
+# News pipeline backups (regenerated every run)
+news.bak.*.html
+
+# Local python artifacts
+__pycache__/
+*.pyc
+venv/

@@ -2,7 +2,7 @@
 
 ## What This Is
 Static company website for **株式会社ICC JAPAN** — Vietnamese engineer recruitment to Japan.
-Targets Japanese employers (hiring managers, HR). No Vietnamese version needed.
+Targets Japanese employers (hiring managers, HR). All main-site content is Japanese; no Vietnamese version is linked from the main site.
 
 **Live URL:** https://iccjpn.com
 **GitHub repo:** https://github.com/toanps/iccjpn-site.git
@@ -10,187 +10,97 @@ Targets Japanese employers (hiring managers, HR). No Vietnamese version needed.
 
 ---
 
-## Project Structure
+## Status
 
-```
-iccjpn-site/
-├── index.html          # Main page (homepage)
-├── faq.html            # FAQ page
-├── news.html           # News page
-├── 404.html            # Custom 404
-├── css/style.css       # All styles (responsive)
-├── js/main.js          # Animations, form handling, success state
-├── images/
-│   ├── logo.png        # Company logo
-│   ├── og-image.jpg    # OG image 1200×630px (for social share)
-│   └── favicon.svg     # Favicon
-├── robots.txt          # Search engine crawl rules
-├── sitemap.xml         # All 3 pages + priorities
-├── _redirects          # Cloudflare Pages redirects (www → apex 301)
-├── _headers            # Cloudflare Pages HTTP headers
-├── DEPLOYMENT.md       # Deploy guide (Japanese)
-├── DEPLOYMENT_EN.md    # Deploy guide (English) ← read this first
-├── SEO-CHECKLIST.md    # SEO status + remaining owner actions
-└── agent.md            # This file
-```
+- Site is **live and stable** on Cloudflare Pages. Deploy = `git push` to `main`.
+- Homepage includes an **offshore IT team section** (added in `a7ab47e`).
+- **Haken (worker dispatching) page is public**: `haken.html` → `/haken`, published 2026-12-01 with license 派27-305782. The old private `haken-preview.html` is deleted and 301-redirects to `/haken`.
+- **No partner page.** A hidden partner-program page was added in `2e2ede4` and removed in `ed80998`. Do not recreate it unless explicitly asked.
+- **Phone number removed** from the site (`ed80998`). Contact is via the form only.
+- Company profile: `従業員数` row removed (`6f963ad`); capital / business record / recruitment process text updated, and a **success-only fee note** added (`ed80998`).
+- Static assets are **cache-busted via a version query string** (currently `?v=20261201a`) on `css/style.css` and `js/main.js`. Bump this version on every CSS/JS change or visitors will see stale assets.
+- News pipeline is automated (weekly) and last ran **2026-12-01** (`20ed05a`), adding 2 items.
+- **Agent/machine-readable assets** are published: `/llms.txt`, `/llms-full.txt`, `/data/company.json`, `/data/site.json`, `/feed.xml` (Atom). Regenerate with `python3 scripts/build-agent-assets.py`; the weekly news script also runs it.
+- **Vietnamese section** exists in `/vi` (job-seeker registration + company reviews). It is a **draft and unlisted** — keep it unlinked from the main Japanese site unless explicitly requested.
+  - Revised in `e36388d`: cross-links and salary mentions dropped, email made optional, `desired_location` field added, Japan map added to the review page, contact address changed to `lienhe@`.
+  - Introduced in `0579461`.
 
 ---
 
-## Deployment
-
-**Platform: Cloudflare Pages** (NOT Netlify)
+## Quick Start
 
 ```bash
-# Deploy = just push to GitHub
-git add .
-git commit -m "describe change"
-git push
-# → Cloudflare Pages auto-deploys within ~30 seconds
+# 1. Edit files locally — plain HTML/CSS/JS. No build step, no npm, no bundler.
+# 2. Preview locally:
+python3 -m http.server 8000
+#    then open http://localhost:8000
+
+# 3. If you changed css/style.css or js/main.js, bump the version query string
+#    in the HTML files (?v=YYYYMMDDx) so returning visitors get fresh assets.
+
+# 4. Commit and deploy:
+git add -A
+git commit -m "feat(site): <short description>"
+git push origin main        # Cloudflare Pages auto-deploys
 ```
 
-See `DEPLOYMENT_EN.md` for first-time setup (GitHub → Cloudflare Pages connection).
+There is **no** `npm install`, no test suite, no linter, no CI beyond the Cloudflare Pages build.
 
 ---
 
-## Company Info
+## Files & Layout
 
-| Field | Value |
-|-------|-------|
-| Company | 株式会社ICC JAPAN |
-| Representative | 代表取締役 カオ テイ トウ |
-| Address | 〒560-0051 大阪府豊中市永楽荘1－9－21 |
-| Phone | 06-6152-8838 |
-| Contact email | contact@iccjpn.com |
-| Founded | 2019年3月8日 |
-| Capital | 5,000,000円 |
-| Staff | 3名 |
-| License | 有料職業事業紹介許可番号 27-ユ-302779 |
-| Pricing | 初期費用25万円（税別）+ サポート費月額2万円（税別・1年間） |
+Known structure (plain static site at repo root):
 
----
+- `index.html` — main Japanese homepage (hero, services, offshore IT team section, company profile, contact form).
+- Other top-level `.html` pages as needed for the Japanese site.
+- `css/style.css` — single stylesheet; referenced with `?v=...` query string.
+- `js/main.js` — single script; referenced with `?v=...` query string.
+- `vi/` — **unlisted Vietnamese section** (job-seeker registration + company reviews + Japan map on the review page). Separate audience; do not link it from the Japanese pages without being asked.
+- `haken.html` — public 人材派遣事業 page: hero, license band, target fields, license table (`/haken`).
+- `llms.txt` / `llms-full.txt` — curated summary and full plain-text dump for AI agents/crawlers.
+- `data/company.json`, `data/site.json` — schema.org company record (both licenses) and site/page index as JSON.
+- `feed.xml` — Atom feed of the news page.
+- `scripts/news-update.py` — weekly news refresh script. Pulls items via a **web search source (exa/tavily)** — the previous Brave source was replaced in `2a44791`.
+- `scripts/build-agent-assets.py` — regenerates `feed.xml`, `llms-full.txt`, `data/site.json` from the HTML. **Run after any content edit.**
 
-## Tech Stack
-
-- Pure HTML/CSS/JS — no framework, no build step
-- Google Fonts (Noto Sans JP)
-- Schema.org JSON-LD (Organization + EmploymentAgency)
-- Google Analytics 4: **G-J0CHSYTLVM** ✅ (added 2026-02-19)
-- Contact form: Formspree (⚠️ see below — needs form ID)
+If a path is not listed above, inspect the repo before assuming it exists — the site is small and flat.
 
 ---
 
-## Contact Form Status ⚠️ ACTION NEEDED
+## Conventions & Rules
 
-The form in `index.html` currently uses a placeholder:
-
-```html
-<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-```
-
-**To activate:**
-1. Sign up at https://formspree.io (free tier: 50 submissions/month)
-2. Create a new form → set notification email to `contact@iccjpn.com`
-3. Copy the form ID (looks like `xabcd123`)
-4. Replace `YOUR_FORM_ID` in `index.html` line ~527
-5. Push to GitHub → deployed
-
-**Form features already in place:**
-- `_next` redirect → `/?success=true` (shows success message on page)
-- `_subject` → "【ICC JAPAN】お問い合わせ"
-- `_gotcha` honeypot (spam protection)
-- Success div (`#formSuccess`) shown by JS when `?success=true` in URL
+- **Japanese-first.** All main-site copy is Japanese, written for Japanese hiring managers / HR. Keep tone polite (です・ます), no casual phrasing.
+- **No build pipeline.** Never introduce a bundler, framework, or `package.json` unless explicitly requested. Edit HTML/CSS/JS directly.
+- **Cache busting is mandatory.** Every change to `css/style.css` or `js/main.js` requires bumping `?v=` in every HTML file that references it (currently `?v=20261201a` — next bump should be `20261201b` or a new date stamp).
+- **Contact = form only.** Do not re-add a phone number.
+- **Never publish the phone number in JSON-LD or agent files** — it was removed from visible copy but lingered in schema until 2026-12-01.
+- **Machine-readable files must stay in sync with the HTML.** After editing page content run `python3 scripts/build-agent-assets.py` and commit `feed.xml`, `llms-full.txt`, `data/site.json` along with the page change.
+- **Keep `robots.txt` AI-crawler allowlist** (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot, …). Do not replace it with a bare `User-agent: * / Allow: /`.
+- **No partner page.** Do not recreate the removed partner-program page.
+- **Fee messaging:** only the success-only fee note is present; do not add upfront-cost language.
+- **`/vi` stays unlisted.** Do not add navigation links to `/vi` from the Japanese site. Contact for that section is `lienhe@`.
+- **Employee count** is intentionally absent from the company profile; do not reintroduce a `従業員数` row.
 
 ---
 
-## SEO Work Done (2026-02-19)
+## News Pipeline
 
-### All pages (index, faq, news)
-- ✅ Canonical tags
-- ✅ hreflang (ja)
-- ✅ Open Graph tags (og:title, og:description, og:image, og:url)
-- ✅ Twitter Card tags
-- ✅ GA4 snippet (G-J0CHSYTLVM)
-- ✅ JS loaded with `defer`
-
-### index.html
-- ✅ Hero image: lazy-load + width/height dimensions
-- ✅ Copyright updated to 2025
-- ✅ FAQ/News links in footer
-- ✅ Canonical tag
-
-### faq.html
-- ✅ FAQPage JSON-LD schema (rich results)
-- ✅ Improved meta description
-- ✅ Footer sitemap links
-
-### news.html
-- ✅ Improved meta description
-- ✅ Footer sitemap links
-
-### 404.html
-- ✅ `noindex, nofollow`
-
-### sitemap.xml
-- ✅ Rewritten: all 3 pages, lastmod, priority
-
-### OG Image
-- ✅ `images/og-image.jpg` — 1200×630px dark navy, ICC JAPAN branding
+- Script: `scripts/news-update.py` — runs weekly, appends new items to the site's news section.
+- Last successful run: **2026-12-01**, 2 items added (`20ed05a`). Prior run: 2026-10-12, 3 items (`d066e48`).
+- Recent fixes to be aware of before editing the script:
+  - `2a44791` — search source switched to **web (exa/tavily)**; the Brave source is gone.
+  - `2af7333` — default model is **`gemini-3.8-flash`**; synthesis token budget raised to **4000**.
+  - `1cc130a` — fallback chain is **coder → bestsep → gemini-3.7-flash**.
+- Commit message convention for automated runs: `chore(news): weekly refresh YYYY-MM-DD (added=N)`.
+- If the pipeline produces bad items, revert the generated commit rather than hand-editing the script's output format.
 
 ---
 
-## Remaining Owner Actions
+## Deploy & Verification
 
-| Task | Priority | Notes |
-|------|----------|-------|
-| Replace `YOUR_FORM_ID` in index.html | 🔴 HIGH | Formspree signup required |
-| Google Search Console registration | 🔴 HIGH | Submit sitemap.xml |
-| Replace GA4 measurement ID | ✅ Done | G-J0CHSYTLVM |
-| Google Business Profile | 🟡 MED | Local SEO boost |
-| Deploy to Cloudflare Pages | 🔴 HIGH | Push repo to GitHub, connect CF Pages |
-
----
-
-## History
-
-| Date | What Changed |
-|------|-------------|
-| 2026-02-06 | Logo, address update (豊中市), representative name, company details, pricing overhaul |
-| 2026-02-19 | Full SEO audit (Opus 4.6): OG tags, canonical, hreflang, JSON-LD schemas, sitemap, GA4 |
-| 2026-02-19 | GA4 real ID (G-J0CHSYTLVM) added to all 3 pages |
-| 2026-02-19 | Contact form: reverted Netlify Forms → Formspree (site is Cloudflare Pages, not Netlify) |
-
----
-
-## Key Rules for Future Work
-
-1. **Deployment = Cloudflare Pages** — never Netlify, never GitHub Pages
-2. **Contact form = Formspree** — not Netlify Forms (Netlify-specific, won't work on CF Pages)
-3. **Language = Japanese only** — no Vietnamese version, targets Japanese employers
-4. **No build step** — pure static files, edit HTML/CSS/JS directly
-5. **Always `git push` after edits** — Cloudflare auto-deploys
-6. **SEO-CHECKLIST.md** — keep it updated when making changes
-7. **Do not change company info** (name, address, pricing) without confirming with Toan
-
----
-
-## Useful Commands
-
-```bash
-cd ~/projects/iccjpn-site
-
-# Check what's changed
-git status
-git diff
-
-# Deploy
-git add -A && git commit -m "your message" && git push
-
-# Find text across all HTML files
-grep -rn "search term" *.html
-
-# Validate sitemap
-cat sitemap.xml
-
-# Check SEO status
-cat SEO-CHECKLIST.md
-```
+1. `git push origin main` → Cloudflare Pages builds and deploys automatically.
+2. Verify at https://iccjpn.com — hard-refresh (Cmd+Shift+R) to bypass cached assets.
+3. If styles/scripts look stale in production, the `?v=` query string was not bumped (see Conventions).
+4. Cloudflare Pages deploy logs (Cloudflare dashboard → Pages → iccjpn).
+5. Verify agent assets: `curl -s https://iccjpn.com/llms.txt | head -5` and `curl -sI https://iccjpn.com/data/company.json`.
