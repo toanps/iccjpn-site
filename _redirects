@@ -1,3 +1,6 @@
 # Cloudflare Pages Redirects
 # Redirect www to non-www
 https://www.iccjpn.com/*  https://iccjpn.com/:splat  301
+
+# Old private preview page → public haken page
+/haken-preview.html  /haken.html  301
