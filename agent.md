@@ -18,6 +18,7 @@ Targets Japanese employers (hiring managers, HR). All main-site content is Japan
 - **No partner page.** A hidden partner-program page was added in `2e2ede4` and removed in `ed80998`. Do not recreate it unless explicitly asked.
 - **Phone number removed** from the site (`ed80998`). Contact is via the form only.
 - Company profile: `従業員数` row removed (`6f963ad`); capital / business record / recruitment process text updated, and a **success-only fee note** added (`ed80998`).
+- **資本金 is ¥20,000,000** (increased from ¥5,000,000; confirmed by Toan 2026-12-01). Keep this figure in `index.html`, `llms.txt`, `data/company.json`, and `data/site.json` consistent.
 - Static assets are **cache-busted via a version query string** (currently `?v=20261201a`) on `css/style.css` and `js/main.js`. Bump this version on every CSS/JS change or visitors will see stale assets.
 - News pipeline is automated (weekly) and last ran **2026-12-01** (`20ed05a`), adding 2 items.
 - **Agent/machine-readable assets** are published: `/llms.txt`, `/llms-full.txt`, `/data/company.json`, `/data/site.json`, `/feed.xml` (Atom). Regenerate with `python3 scripts/build-agent-assets.py`; the weekly news script also runs it.
