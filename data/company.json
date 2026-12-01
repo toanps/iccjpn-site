@@ -1,0 +1,136 @@
+{
+  "@context": "https://schema.org",
+  "@type": "EmploymentAgency",
+  "@id": "https://iccjpn.com/#organization",
+  "name": "株式会社ICC JAPAN",
+  "alternateName": [
+    "ICC JAPAN",
+    "ICC JAPAN Co., Ltd."
+  ],
+  "legalName": "株式会社ICC JAPAN",
+  "url": "https://iccjpn.com",
+  "logo": "https://iccjpn.com/images/logo.png",
+  "image": "https://iccjpn.com/images/og-image.jpg",
+  "description": "ベトナム人材紹介・採用支援。エンジニア採用、技能実習生、特定技能、労働者派遣（許可番号 派27-305782）に対応。",
+  "description_en": "Vietnamese recruitment and staffing agency in Osaka, Japan: engineer placement, technical intern training, Specified Skilled Worker, and licensed worker dispatching (license 派27-305782).",
+  "foundingDate": "2019-03-08",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "永楽荘1-9-21",
+    "addressLocality": "豊中市",
+    "addressRegion": "大阪府",
+    "postalCode": "560-0051",
+    "addressCountry": "JP"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Japan"
+  },
+  "knowsLanguage": [
+    "ja",
+    "vi"
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "カオ テイ トウ"
+  },
+  "email": "thucao@iccjpn.com",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "thucao@iccjpn.com",
+      "availableLanguage": [
+        "ja",
+        "vi"
+      ],
+      "areaServed": "JP"
+    }
+  ],
+  "hasCredential": [
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "occupationalLicense",
+      "name": "有料職業紹介事業許可",
+      "identifier": "27-ユ-302779",
+      "recognizedBy": {
+        "@type": "GovernmentOrganization",
+        "name": "厚生労働省"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "occupationalLicense",
+      "name": "労働者派遣事業許可",
+      "identifier": "派27-305782",
+      "dateCreated": "2026-12-01",
+      "validUntil": "2029-11-30",
+      "recognizedBy": {
+        "@type": "GovernmentOrganization",
+        "name": "厚生労働省"
+      }
+    }
+  ],
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "09:00",
+    "closes": "18:00"
+  },
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "ベトナム人材紹介（外国人採用）",
+      "description": "Vietnamese engineer and worker placement: IT, CAD, welding, electronics, interpretation.",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": 250000,
+        "priceCurrency": "JPY",
+        "description": "初期費用25万円＋月額2万円（税別・1年間）。成功報酬型。"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "労働者派遣事業（人材派遣）",
+      "description": "Licensed worker dispatching of foreign part-time staff to food processing and bento/souzai manufacturing sites. License 派27-305782.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Japan"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "オフショアITチーム組成・運用支援",
+      "description": "Offshore IT team build and operations support with Vietnam-based engineers.",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": 3000,
+        "priceCurrency": "JPY",
+        "description": "CAD outsourcing ¥3,000/hour."
+      }
+    }
+  ],
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "name": "人材派遣事業",
+      "url": "https://iccjpn.com/haken"
+    },
+    {
+      "@type": "WebPage",
+      "name": "よくある質問",
+      "url": "https://iccjpn.com/faq"
+    },
+    {
+      "@type": "WebPage",
+      "name": "ニュース",
+      "url": "https://iccjpn.com/news"
+    }
+  ]
+}

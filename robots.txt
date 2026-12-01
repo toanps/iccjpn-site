@@ -1,9 +1,70 @@
-# ICC JAPAN robots.txt
+# ICC JAPAN robots.txt — https://iccjpn.com
+# All content is public and may be read, indexed, summarized, and cited by
+# search engines, AI assistants, and research agents. Please attribute iccjpn.com.
+
 User-agent: *
 Allow: /
 
-# Sitemaps
-Sitemap: https://iccjpn.com/sitemap.xml
+# --- AI / LLM crawlers (explicitly allowed) ---
+User-agent: GPTBot
+Allow: /
 
-# Crawl-delay (optional - be nice to servers)
-Crawl-delay: 10
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+# Machine-readable summary for AI agents
+# llms.txt: https://iccjpn.com/llms.txt
+# Structured data: https://iccjpn.com/data/company.json
+
+Sitemap: https://iccjpn.com/sitemap.xml

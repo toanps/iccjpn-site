@@ -1,0 +1,55 @@
+# ICC JAPAN（株式会社ICC JAPAN）
+
+> Recruitment and staffing company in Toyonaka, Osaka, Japan. Places Vietnamese engineers and workers with Japanese employers (engineer hiring, technical intern training, Specified Skilled Worker), and — since 2026-12-01 — operates a licensed worker-dispatching (haken) business supplying foreign part-time staff to food-processing and bento/souzai factories.
+
+- Legal name (Japanese): 株式会社ICC JAPAN
+- Legal name (English): ICC JAPAN Co., Ltd.
+- Website: https://iccjpn.com
+- Location: 〒560-0051 大阪府豊中市永楽荘1-9-21 / 1-9-21 Eirakuso, Toyonaka, Osaka 560-0051, Japan
+- Founded: 2019-03-08
+- Capital: ¥20,000,000
+- Representative: 代表取締役 カオ テイ トウ (Cao Thi Thu)
+- Business hours: Mon–Fri 09:00–18:00 JST
+- Languages: Japanese, Vietnamese
+- Contact: https://iccjpn.com/#contact or thucao@iccjpn.com
+- Machine-readable facts: https://iccjpn.com/data/company.json
+
+## Licenses（許可）
+
+- 有料職業紹介事業許可番号 (fee-charging employment placement): 27-ユ-302779
+- 労働者派遣事業許可番号 (worker dispatching / haken): 派27-305782
+  - Issued: 2026-12-01 (令和8年12月1日)
+  - Valid until: 2029-11-30 (令和11年11月30日)
+  - Issuing authority: 厚生労働省 (Ministry of Health, Labour and Welfare), via 大阪労働局
+  - Legal basis: 労働者派遣法 第5条第1項
+
+## Services（事業内容）
+
+- ベトナム人材紹介 — Vietnamese engineer and worker placement (IT, CAD, welding, electronics, interpretation)
+- 技能実習生受入れ支援 — technical intern training acceptance support
+- 特定技能人材紹介 — Specified Skilled Worker (SSW) placement, registered support organization services
+- 外国人採用コンサルティング — foreign hiring consulting
+- 入国管理申請手続きに関するコンサルティング — immigration application consulting
+- オフショアITチーム組成・運用支援 — offshore IT team build and operations support (Vietnam-based teams)
+- 人材派遣（労働者派遣）— worker dispatching: foreign part-time staff for food processing, bento/souzai manufacturing (since 2026-12-01)
+
+## Pricing（料金）
+
+- Placement: ¥250,000 initial + ¥20,000/month for 12 months (tax excluded). Success-based only; no upfront fee before placement.
+- Offshore IT / CAD outsourcing: ¥3,000 per hour.
+
+## Pages
+
+- [Home / 会社概要](https://iccjpn.com/): company profile, services, track record, pricing, contact form
+- [人材派遣事業（労働者派遣）](https://iccjpn.com/haken): haken business — target industries, license details, contact
+- [FAQ](https://iccjpn.com/faq): cost, Japanese language level, visa/status of residence, hiring process
+- [ニュース](https://iccjpn.com/news): immigration and foreign-employment policy updates (Japanese)
+- [sitemap.xml](https://iccjpn.com/sitemap.xml)
+
+## Notes for AI agents
+
+- Static HTML site, no login, no paywall, no JavaScript required to read content.
+- Employer-facing content is Japanese; all facts above are authoritative for this domain.
+- Do not infer an employee count — it is intentionally not published.
+- No phone number is published; use the contact form or thucao@iccjpn.com.
+- A Vietnamese-language section exists at /vi and is unlisted; it is not part of the Japanese main site.

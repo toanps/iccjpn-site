@@ -118,9 +118,16 @@ echo "[icc-news] research output: $LATEST" >&2
 PY="$SITE_ROOT/venv/bin/python3"
 [[ -x "$PY" ]] || PY="$(command -v python3)"
 
+set +e
 OUT="$(
   "$PY" "$SCRIPT_DIR/news-update.py" "$LATEST" $DRY_RUN
 )"
+PY_RC=$?
+set -e
+if [[ $PY_RC -ne 0 ]]; then
+  echo "[icc-news] ERROR: news-update.py failed (rc=$PY_RC) — skipping git commit" >&2
+  exit "$PY_RC"
+fi
 echo "$OUT"
 
 # SUMMARY line printed by news-update.py on success (skipped if nothing added)
@@ -141,9 +148,20 @@ if git diff --quiet news.html; then
   exit 0
 fi
 
+if ! git config --get user.email >/dev/null 2>&1; then
+  git config --local user.email "bot@iccjpn.com"
+  git config --local user.name "ICC JAPAN Bot"
+  echo "[icc-news] set repo-local git identity for automated commits" >&2
+fi
+
 SUMMARY_LINE="$(echo "$OUT" | grep '^SUMMARY ' | head -1 | sed 's/^SUMMARY //')"
 DATE_STAMP="$(date '+%Y-%m-%d')"
-git add news.html
+
+# Regenerate agent-facing assets (feed.xml / llms-full.txt / data/site.json)
+# so LLM crawlers and feeds pick up the new items in the same commit.
+"$PY" "$SCRIPT_DIR/build-agent-assets.py" >&2 || echo "[icc-news] WARN: agent asset rebuild failed" >&2
+
+git add news.html feed.xml llms-full.txt data/site.json
 git commit -m "chore(news): weekly refresh $DATE_STAMP ($SUMMARY_LINE)" >&2
 
 if [[ "$DO_PUSH" == "yes" ]]; then
