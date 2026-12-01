@@ -78,7 +78,14 @@ def news_items() -> list[dict]:
 
 
 def build_feed(items: list[dict]) -> str:
-    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    # Feed <updated> is derived from content, not the build clock, so repeated
+    # builds produce byte-identical output (no spurious commits / cache misses).
+    if items:
+        latest = max(it["date"] for it in items) + "T00:00:00+09:00"
+    else:
+        latest = datetime.datetime.now(datetime.timezone.utc).isoformat(
+            timespec="seconds"
+        ).replace("+00:00", "Z")
     entries = []
     for it in items:
         stamp = it["date"] + "T00:00:00+09:00"
@@ -98,7 +105,7 @@ def build_feed(items: list[dict]) -> str:
   <link href="{BASE}/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="{BASE}/news"/>
   <id>{BASE}/feed.xml</id>
-  <updated>{now}</updated>
+  <updated>{latest}</updated>
   <author><name>{html.escape(SITE_NAME)}</name><uri>{BASE}/</uri></author>
 {chr(10).join(entries)}
 </feed>
