@@ -76,6 +76,7 @@ If a path is not listed above, inspect the repo before assuming it exists — th
 - **Cache busting is mandatory.** Every change to `css/style.css` or `js/main.js` requires bumping `?v=` in every HTML file that references it (currently `?v=20261201a` — next bump should be `20261201b` or a new date stamp).
 - **Contact = form only.** Do not re-add a phone number.
 - **Never publish the phone number in JSON-LD or agent files** — it was removed from visible copy but lingered in schema until 2026-12-01.
+- **Never publish license dates.** Do not show 許可年月日 / 有効期間 (issue date or expiry) for either license anywhere on the site or in agent files — only the license numbers (有料職業紹介 27-ユ-302779, 労働者派遣 派27-305782), the issuing authority, and the 許可事業所 address. No `dateCreated` / `validUntil` in JSON-LD. Owner instruction 2026-12-02.
 - **Machine-readable files must stay in sync with the HTML.** After editing page content run `python3 scripts/build-agent-assets.py` and commit `feed.xml`, `llms-full.txt`, `data/site.json` along with the page change.
 - **Keep `robots.txt` AI-crawler allowlist** (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot, …). Do not replace it with a bare `User-agent: * / Allow: /`.
 - **No partner page.** Do not recreate the removed partner-program page.

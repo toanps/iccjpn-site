@@ -1,6 +1,6 @@
 # ICC JAPAN — full site text
 
-Source: https://iccjpn.com · Generated: 2026-12-01
+Source: https://iccjpn.com · Content date: 2026-11-01
 Plain-text dump of every public page, for AI agents and crawlers.
 Summary and key facts: https://iccjpn.com/llms.txt · JSON: https://iccjpn.com/data/company.json
 
@@ -501,11 +501,8 @@ Licensed worker dispatching — 労働者派遣事業許可 派27-305782
 労働者派遣事業許可番号
 派 27-305782
 
-許可年月日
-令和8年12月1日
-
-有効期間
-令和11年11月30日まで
+許可事業所
+大阪府豊中市永楽荘一丁目9番21号
 
 派遣事業をスタートしました
 
@@ -556,12 +553,6 @@ LICENSE
 
 許可番号
 派 27-305782
-
-許可年月日
-令和8年12月1日（2026年12月1日）
-
-有効期間
-令和8年12月1日 〜 令和11年11月30日（2026年12月1日 〜 2029年11月30日）
 
 許可事業所
 株式会社ICC JAPAN（大阪府豊中市永楽荘一丁目9番21号）

@@ -1,7 +1,7 @@
 {
   "site": "https://iccjpn.com",
   "name": "株式会社ICC JAPAN（ICC JAPAN）",
-  "updated": "2026-12-01",
+  "content_date": "2026-11-01",
   "language": "ja",
   "company": {
     "legal_name_ja": "株式会社ICC JAPAN",
@@ -31,8 +31,6 @@
     {
       "type": "労働者派遣事業",
       "number": "派27-305782",
-      "issued": "2026-12-01",
-      "valid_until": "2029-11-30",
       "authority": "厚生労働省"
     }
   ],

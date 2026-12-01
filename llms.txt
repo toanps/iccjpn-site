@@ -1,6 +1,6 @@
 # ICC JAPAN（株式会社ICC JAPAN）
 
-> Recruitment and staffing company in Toyonaka, Osaka, Japan. Places Vietnamese engineers and workers with Japanese employers (engineer hiring, technical intern training, Specified Skilled Worker), and — since 2026-12-01 — operates a licensed worker-dispatching (haken) business supplying foreign part-time staff to food-processing and bento/souzai factories.
+> Recruitment and staffing company in Toyonaka, Osaka, Japan. Places Vietnamese engineers and workers with Japanese employers (engineer hiring, technical intern training, Specified Skilled Worker), and operates a licensed worker-dispatching (haken) business supplying foreign part-time staff to food-processing and bento/souzai factories.
 
 - Legal name (Japanese): 株式会社ICC JAPAN
 - Legal name (English): ICC JAPAN Co., Ltd.
@@ -18,8 +18,6 @@
 
 - 有料職業紹介事業許可番号 (fee-charging employment placement): 27-ユ-302779
 - 労働者派遣事業許可番号 (worker dispatching / haken): 派27-305782
-  - Issued: 2026-12-01 (令和8年12月1日)
-  - Valid until: 2029-11-30 (令和11年11月30日)
   - Issuing authority: 厚生労働省 (Ministry of Health, Labour and Welfare), via 大阪労働局
   - Legal basis: 労働者派遣法 第5条第1項
 
@@ -31,7 +29,7 @@
 - 外国人採用コンサルティング — foreign hiring consulting
 - 入国管理申請手続きに関するコンサルティング — immigration application consulting
 - オフショアITチーム組成・運用支援 — offshore IT team build and operations support (Vietnam-based teams)
-- 人材派遣（労働者派遣）— worker dispatching: foreign part-time staff for food processing, bento/souzai manufacturing (since 2026-12-01)
+- 人材派遣（労働者派遣）— worker dispatching: foreign part-time staff for food processing, bento/souzai manufacturing
 
 ## Pricing（料金）
 

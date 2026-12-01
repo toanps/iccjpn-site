@@ -63,8 +63,6 @@
       "credentialCategory": "occupationalLicense",
       "name": "労働者派遣事業許可",
       "identifier": "派27-305782",
-      "dateCreated": "2026-12-01",
-      "validUntil": "2029-11-30",
       "recognizedBy": {
         "@type": "GovernmentOrganization",
         "name": "厚生労働省"

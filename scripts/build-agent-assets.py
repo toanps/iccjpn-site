@@ -112,11 +112,16 @@ def build_feed(items: list[dict]) -> str:
 """
 
 
-def build_llms_full() -> str:
+def content_date(items: list[dict]) -> str:
+    """Date derived from content, so regeneration never creates a phantom diff."""
+    return max(it["date"] for it in items) if items else datetime.date.today().isoformat()
+
+
+def build_llms_full(items: list[dict]) -> str:
     parts = [
         "# ICC JAPAN — full site text",
         "",
-        f"Source: {BASE} · Generated: {datetime.date.today().isoformat()}",
+        f"Source: {BASE} · Content date: {content_date(items)}",
         "Plain-text dump of every public page, for AI agents and crawlers.",
         "Summary and key facts: " + BASE + "/llms.txt · JSON: " + BASE + "/data/company.json",
         "",
@@ -142,7 +147,7 @@ def build_site_json(items: list[dict]) -> dict:
     return {
         "site": BASE,
         "name": SITE_NAME,
-        "updated": datetime.date.today().isoformat(),
+        "content_date": content_date(items),
         "language": "ja",
         "company": {
             "legal_name_ja": "株式会社ICC JAPAN",
@@ -166,8 +171,6 @@ def build_site_json(items: list[dict]) -> dict:
             {
                 "type": "労働者派遣事業",
                 "number": "派27-305782",
-                "issued": "2026-12-01",
-                "valid_until": "2029-11-30",
                 "authority": "厚生労働省",
             },
         ],
@@ -193,7 +196,7 @@ def build_site_json(items: list[dict]) -> dict:
 def main() -> None:
     items = news_items()
     (ROOT / "feed.xml").write_text(build_feed(items), encoding="utf-8")
-    (ROOT / "llms-full.txt").write_text(build_llms_full(), encoding="utf-8")
+    (ROOT / "llms-full.txt").write_text(build_llms_full(items), encoding="utf-8")
     data_dir = ROOT / "data"
     data_dir.mkdir(exist_ok=True)
     (data_dir / "site.json").write_text(
