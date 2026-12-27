@@ -33,6 +33,10 @@ SCRIPT_RE = re.compile(r"<(script|style)[^>]*>.*?</\1>", re.S | re.I)
 def page_text(path: pathlib.Path) -> str:
     s = path.read_text(encoding="utf-8")
     s = SCRIPT_RE.sub(" ", s)
+    # Navigation-only chrome is not page content, and its repeated CTA label
+    # otherwise ends up in every page dump.
+    s = re.sub(r'<div class="mobile-cta-bar">.*?</div>', " ", s, flags=re.S)
+    s = re.sub(r'<a[^>]*class="back-to-top"[^>]*>.*?</a>', " ", s, flags=re.S)
     body = re.search(r"<body[^>]*>(.*)</body>", s, re.S)
     s = body.group(1) if body else s
     s = re.sub(r"<(br|/p|/div|/li|/h[1-6]|/tr|/section|/article)[^>]*>", "\n", s, flags=re.I)

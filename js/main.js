@@ -52,12 +52,8 @@ document.addEventListener('DOMContentLoaded', function() {
     function handleScroll() {
         const currentScrollY = window.scrollY;
         
-        // Add shadow on scroll
-        if (currentScrollY > 50) {
-            header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
-        } else {
-            header.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.1)';
-        }
+        // Toggle the translucent header treatment on scroll
+        header.classList.toggle('is-scrolled', currentScrollY > 24);
         
         lastScrollY = currentScrollY;
     }
@@ -253,8 +249,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Console Easter Egg
     // ==========================================================================
     
-    console.log('%c🇻🇳 ICC JAPAN 🇯🇵', 'font-size: 24px; font-weight: bold; color: #DA251D;');
-    console.log('%cベトナム人材と日本企業をつなぐ架け橋', 'font-size: 14px; color: #424242;');
-    console.log('%c採用のご相談は contact@iccjpn.com まで', 'font-size: 12px; color: #757575;');
+    console.log('%c🌏 ICC JAPAN 🇯🇵', 'font-size: 24px; font-weight: bold; color: #DA251D;');
+    console.log('%c外国人人材と日本企業をつなぐ架け橋', 'font-size: 14px; color: #424242;');
+    console.log('%c採用のご相談は thucao@iccjpn.com まで', 'font-size: 12px; color: #757575;');
     
 });
