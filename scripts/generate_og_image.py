@@ -33,10 +33,10 @@ body {
 </style></head><body>
 <div class="decoration"></div>
 <div class="decoration2"></div>
-<div class="flags">🇻🇳 <span class="arrow">→</span> 🇯🇵</div>
+<div class="flags">🌏 <span class="arrow">→</span> 🇯🇵</div>
 <div class="title">ICC JAPAN</div>
 <div class="line"></div>
-<div class="tagline">ベトナム人材と日本企業をつなぐ架け橋</div>
+<div class="tagline">外国人人材と日本企業をつなぐ架け橋</div>
 <div class="subtitle">外国人材紹介 ｜ 特定技能 ｜ 技能実習</div>
 <div class="domain">iccjpn.com</div>
 </body></html>"""

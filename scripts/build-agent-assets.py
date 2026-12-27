@@ -101,7 +101,7 @@ def build_feed(items: list[dict]) -> str:
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
   <title>{html.escape(SITE_NAME)} — 最新ニュース</title>
-  <subtitle>外国人雇用・ベトナム人材に関する最新情報</subtitle>
+  <subtitle>外国人雇用に関する最新情報</subtitle>
   <link href="{BASE}/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="{BASE}/news"/>
   <id>{BASE}/feed.xml</id>

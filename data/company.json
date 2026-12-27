@@ -11,8 +11,8 @@
   "url": "https://iccjpn.com",
   "logo": "https://iccjpn.com/images/logo.png",
   "image": "https://iccjpn.com/images/og-image.jpg",
-  "description": "ベトナム人材紹介・採用支援。エンジニア採用、技能実習生、特定技能、労働者派遣（許可番号 派27-305782）に対応。",
-  "description_en": "Vietnamese recruitment and staffing agency in Osaka, Japan: engineer placement, technical intern training, Specified Skilled Worker, and licensed worker dispatching (license 派27-305782).",
+  "description": "外国人材紹介・採用支援。ベトナム・ネパール・インドネシア・ミャンマーなどアジア各国の人材を対象に、エンジニア採用、技能実習生、特定技能、労働者派遣（許可番号 派27-305782）に対応。",
+  "description_en": "Foreign recruitment and staffing agency in Osaka, Japan: engineer placement, technical intern training, Specified Skilled Worker and licensed worker dispatching (license 派27-305782), sourcing mainly from Vietnam, Nepal, Indonesia and Myanmar.",
   "foundingDate": "2019-03-08",
   "address": {
     "@type": "PostalAddress",
@@ -84,8 +84,8 @@
   "makesOffer": [
     {
       "@type": "Offer",
-      "name": "ベトナム人材紹介（外国人採用）",
-      "description": "Vietnamese engineer and worker placement: IT, CAD, welding, electronics, interpretation.",
+      "name": "外国人材紹介（外国人採用）",
+      "description": "Foreign engineer and worker placement (Vietnam, Nepal, Indonesia, Myanmar and other Asian countries): IT, CAD, welding, electronics, interpretation.",
       "priceSpecification": {
         "@type": "PriceSpecification",
         "price": 250000,

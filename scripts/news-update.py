@@ -277,7 +277,7 @@ def synthesise_news(research_raw: dict) -> tuple[list[dict], dict]:
         cutoff_year -= 1
 
     system = (
-        "あなたはICC JAPANの広報担当者です。ICC JAPANはベトナム人エンジニアを"
+        "あなたはICC JAPANの広報担当者です。ICC JAPANはアジア各国（ベトナム・ネパール・インドネシア・ミャンマー等）の外国人エンジニアを"
         "日本企業へ紹介する人材紹介会社です。外国人労働者・育成就労・特定技能・"
         "関連法改正など、ICC JAPANの顧客（日本の中小企業）にとって有益な**最新**"
         "ニュースを、提供された調査データから抽出・要約してください。\n\n"
