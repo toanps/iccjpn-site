@@ -8,3 +8,8 @@ news.bak.*.html
 __pycache__/
 *.pyc
 venv/
+
+# build artefacts
+node_modules/
+_probe.html
+*.bak.*.html

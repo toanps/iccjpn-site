@@ -1,0 +1,28 @@
+{
+  "name": "iccjpn-site",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "css": "tailwindcss -i src/app.css -o css/app.css --minify",
+    "css:watch": "tailwindcss -i src/app.css -o css/app.css --watch",
+    "build": "npm run css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toanps/iccjpn-site.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/toanps/iccjpn-site/issues"
+  },
+  "homepage": "https://github.com/toanps/iccjpn-site#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}

@@ -41,8 +41,13 @@
   "pages": [
     {
       "path": "/",
-      "title": "トップページ／会社概要",
-      "description": "Vietnamese engineer recruitment, company profile, services, pricing, contact"
+      "title": "トップページ／外国人材の採用・派遣",
+      "description": "Merged recruitment + staffing entry point, track record, pricing, company profile, contact"
+    },
+    {
+      "path": "/company",
+      "title": "サービス詳細",
+      "description": "Engineer placement, technical intern training, Specified Skilled Worker, offshore IT team, why ICC JAPAN"
     },
     {
       "path": "/haken",

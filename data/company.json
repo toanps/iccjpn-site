@@ -11,7 +11,7 @@
   "url": "https://iccjpn.com",
   "logo": "https://iccjpn.com/images/logo.png",
   "image": "https://iccjpn.com/images/og-image.jpg",
-  "description": "外国人材紹介・採用支援。ベトナム・ネパール・インドネシア・ミャンマーなどアジア各国の人材を対象に、エンジニア採用、技能実習生、特定技能、労働者派遣（許可番号 派27-305782）に対応。",
+  "description": "外国人材の採用と派遣をひとつの窓口で。有料職業紹介（27-ユ-302779）と労働者派遣（派27-305782）の許可を持ち、板金・溶接・CAD/CAMの技術人材紹介から食品加工・弁当惣菜現場への人材派遣まで対応。ベトナム・ネパール・インドネシア・ミャンマーなどアジア各国の人材が対象。",
   "description_en": "Foreign recruitment and staffing agency in Osaka, Japan: engineer placement, technical intern training, Specified Skilled Worker and licensed worker dispatching (license 派27-305782), sourcing mainly from Vietnam, Nepal, Indonesia and Myanmar.",
   "foundingDate": "2019-03-08",
   "address": {
@@ -50,7 +50,7 @@
   "hasCredential": [
     {
       "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "occupationalLicense",
+      "credentialCategory": "license",
       "name": "有料職業紹介事業許可",
       "identifier": "27-ユ-302779",
       "recognizedBy": {
@@ -60,7 +60,7 @@
     },
     {
       "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "occupationalLicense",
+      "credentialCategory": "license",
       "name": "労働者派遣事業許可",
       "identifier": "派27-305782",
       "recognizedBy": {
@@ -115,6 +115,11 @@
     }
   ],
   "subjectOf": [
+    {
+      "@type": "WebPage",
+      "name": "サービス詳細",
+      "url": "https://iccjpn.com/company"
+    },
     {
       "@type": "WebPage",
       "name": "人材派遣事業",

@@ -1,0 +1,452 @@
+/* ==========================================================================
+   ICC JAPAN — Tailwind 4 + daisyUI 5 build
+   --------------------------------------------------------------------------
+   Build:  npm run css        (outputs css/app.css)
+   Watch:  npm run css:watch
+
+   Layer order matters. `legacy` sits above preflight but below daisyUI
+   components and Tailwind utilities, so the pre-2026 stylesheet keeps
+   working untouched while new markup can override it without !important.
+   ========================================================================== */
+
+@layer theme, base, legacy, components, utilities;
+
+@import "tailwindcss";
+
+@source "../*.html";
+@source "../vi/*.html";
+@source "../js/*.js";
+
+@plugin "daisyui" {
+    themes: false;
+    logs: false;
+}
+
+/* --------------------------------------------------------------------------
+   ICC JAPAN theme — brand red from the corporate palette (#DA251D)
+   -------------------------------------------------------------------------- */
+@plugin "daisyui/theme" {
+    name: "icc";
+    default: true;
+    prefersdark: false;
+    color-scheme: light;
+
+    --color-base-100: #ffffff;
+    --color-base-200: #f7f8fb;
+    --color-base-300: #eceef4;
+    --color-base-content: #0f172a;
+
+    --color-primary: #da251d;
+    --color-primary-content: #ffffff;
+    --color-secondary: #0b1220;
+    --color-secondary-content: #ffffff;
+    --color-accent: #f4b740;
+    --color-accent-content: #241a00;
+    --color-neutral: #1a1a2e;
+    --color-neutral-content: #f4f5f9;
+
+    --color-info: #2563eb;
+    --color-info-content: #ffffff;
+    --color-success: #15803d;
+    --color-success-content: #ffffff;
+    --color-warning: #b45309;
+    --color-warning-content: #ffffff;
+    --color-error: #b71c1c;
+    --color-error-content: #ffffff;
+
+    --radius-selector: 0.75rem;
+    --radius-field: 0.625rem;
+    --radius-box: 1rem;
+
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+/* Dark island used by the track-record / contact sections. */
+@plugin "daisyui/theme" {
+    name: "icc-dark";
+    default: false;
+    prefersdark: false;
+    color-scheme: dark;
+
+    --color-base-100: #0b1220;
+    --color-base-200: #111c33;
+    --color-base-300: #16233d;
+    --color-base-content: #eef2fb;
+
+    --color-primary: #ff5a4d;
+    --color-primary-content: #2a0705;
+    --color-secondary: #ffffff;
+    --color-secondary-content: #0b1220;
+    --color-accent: #ffd166;
+    --color-accent-content: #241a00;
+    --color-neutral: #16233d;
+    --color-neutral-content: #eef2fb;
+
+    --radius-selector: 0.75rem;
+    --radius-field: 0.625rem;
+    --radius-box: 1rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Pre-2026 stylesheet, demoted to the legacy layer
+   -------------------------------------------------------------------------- */
+@import "../css/legacy.css" layer(legacy);
+
+/* --------------------------------------------------------------------------
+   Project utilities + component glue
+   -------------------------------------------------------------------------- */
+@utility container-icc {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+
+@layer components {
+    /* Section rhythm shared by every page band. */
+    .band {
+        padding-block: clamp(3.25rem, 7vw, 5.5rem);
+    }
+
+    .band-tight {
+        padding-block: clamp(2.25rem, 4.5vw, 3.25rem);
+    }
+
+    /* Eyebrow label above section titles. */
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+    }
+
+    .eyebrow::before {
+        content: "";
+        width: 1.75rem;
+        height: 2px;
+        background: currentColor;
+        border-radius: 2px;
+    }
+
+    /* Heading clamp used by section titles. */
+    .heading-ja {
+        font-size: clamp(1.5rem, 3.1vw, 2.25rem);
+        font-weight: 800;
+        line-height: 1.28;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+        color: var(--color-base-content);
+    }
+
+    /* Numeric / latin display face for stats and prices. */
+    .num {
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Merged recruitment + staffing section
+   -------------------------------------------------------------------------- */
+@layer components {
+    .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        z-index: 2000;
+        background: var(--color-primary);
+        color: #fff;
+        padding: 0.75rem 1.25rem;
+        border-radius: 0 0 0.5rem 0;
+        font-weight: 700;
+    }
+
+    .skip-link:focus {
+        left: 0;
+    }
+
+    .merged-hero {
+        display: grid;
+        gap: clamp(1.5rem, 4vw, 3rem);
+        align-items: center;
+        margin-block: clamp(2rem, 4vw, 3rem);
+    }
+
+    @media (min-width: 860px) {
+        .merged-hero {
+            grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+        }
+    }
+
+    .merged-hero-media {
+        margin: 0;
+        border-radius: var(--radius-box);
+        overflow: hidden;
+        background: var(--color-base-200);
+        box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.5);
+    }
+
+    .merged-hero-media img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .merged-hero-title {
+        font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+        font-weight: 800;
+        line-height: 1.4;
+        margin-bottom: 1rem;
+        color: var(--color-base-content);
+        text-wrap: balance;
+    }
+
+    .merged-hero-copy p {
+        margin-bottom: 0.9rem;
+        line-height: 1.9;
+        color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+    }
+
+    .merged-hero-sign {
+        font-weight: 700;
+        color: var(--color-base-content);
+    }
+
+    .merged-paths {
+        display: grid;
+        gap: 1.25rem;
+        margin-block: clamp(2rem, 4vw, 3rem);
+    }
+
+    @media (min-width: 800px) {
+        .merged-paths {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .merged-path {
+        background: var(--color-base-100);
+        border: 1px solid var(--color-base-300);
+        border-radius: var(--radius-box);
+        padding: clamp(1.25rem, 3vw, 2rem);
+        box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+    }
+
+    .merged-path-kicker {
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .merged-path h3 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-bottom: 0.75rem;
+    }
+
+    .merged-path > p {
+        line-height: 1.85;
+        color: color-mix(in oklab, var(--color-base-content) 76%, transparent);
+        margin-bottom: 1rem;
+    }
+
+    .merged-list {
+        display: grid;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .merged-list li {
+        position: relative;
+        padding-left: 1.4rem;
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .merged-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 999px;
+        background: var(--color-primary);
+    }
+
+    .merged-path-fee {
+        font-size: 0.95rem;
+        padding-top: 1rem;
+        border-top: 1px dashed var(--color-base-300);
+        margin-bottom: 0 !important;
+        color: var(--color-base-content) !important;
+    }
+
+    .merged-field-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .merged-field {
+        margin: 0;
+        border-radius: var(--radius-box);
+        overflow: hidden;
+        background: var(--color-base-200);
+    }
+
+    .merged-field img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 771 / 333;
+        object-fit: cover;
+    }
+
+    .merged-field figcaption {
+        padding: 0.85rem 1rem;
+        font-weight: 700;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+
+    .merged-field figcaption span {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+    }
+
+    .merged-note {
+        font-size: 0.85rem;
+        line-height: 1.8;
+        color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+        margin-top: 1rem;
+    }
+
+    .merged-flow-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    }
+
+    .merged-step {
+        background: var(--color-base-200);
+        border-radius: var(--radius-box);
+        padding: 1.15rem;
+    }
+
+    .merged-step-no {
+        display: inline-block;
+        font-variant-numeric: tabular-nums;
+        font-weight: 800;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        color: var(--color-primary);
+        margin-bottom: 0.4rem;
+    }
+
+    .merged-step h4 {
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 0.4rem;
+    }
+
+    .merged-step p {
+        font-size: 0.87rem;
+        line-height: 1.7;
+        color: color-mix(in oklab, var(--color-base-content) 68%, transparent);
+    }
+
+    .merged-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        justify-content: center;
+        margin-top: clamp(2rem, 4vw, 3rem);
+    }
+
+    .track-record-note,
+    .industries-note {
+        font-size: 0.87rem;
+        line-height: 1.8;
+        color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+        margin-top: 1rem;
+    }
+
+    .stat-icon svg {
+        display: block;
+    }
+
+    .merged-fields,
+    .merged-flow {
+        margin-block: clamp(2rem, 4vw, 3rem);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal — CSS-only so content stays visible without JS
+   -------------------------------------------------------------------------- */
+@layer components {
+    @media (prefers-reduced-motion: no-preference) {
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+
+/* Why-ICC trio inside the merged section */
+@layer components {
+    .merged-why {
+        display: grid;
+        gap: 1rem;
+        margin-block: clamp(1.5rem, 3vw, 2.5rem);
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .merged-why-item {
+        background: var(--color-base-200);
+        border-radius: var(--radius-box);
+        padding: 1.25rem;
+    }
+
+    .merged-why-icon {
+        color: var(--color-primary);
+        display: block;
+        margin-bottom: 0.6rem;
+    }
+
+    .merged-why-item h4 {
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 0.4rem;
+    }
+
+    .merged-why-item p {
+        font-size: 0.87rem;
+        line-height: 1.75;
+        color: color-mix(in oklab, var(--color-base-content) 68%, transparent);
+    }
+}

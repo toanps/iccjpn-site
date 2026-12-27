@@ -27,18 +27,30 @@ document.addEventListener('DOMContentLoaded', function() {
     const nav = document.getElementById('nav');
     
     if (mobileMenuBtn && nav) {
+        function setMenuOpen(open) {
+            mobileMenuBtn.classList.toggle('active', open);
+            nav.classList.toggle('active', open);
+            mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
         mobileMenuBtn.addEventListener('click', function() {
-            mobileMenuBtn.classList.toggle('active');
-            nav.classList.toggle('active');
+            setMenuOpen(!nav.classList.contains('active'));
         });
-        
+
         // Close menu when clicking nav links
         const navLinks = nav.querySelectorAll('a');
         navLinks.forEach(function(link) {
             link.addEventListener('click', function() {
-                mobileMenuBtn.classList.remove('active');
-                nav.classList.remove('active');
+                setMenuOpen(false);
             });
+        });
+
+        // Escape closes the menu and returns focus to the trigger.
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && nav.classList.contains('active')) {
+                setMenuOpen(false);
+                mobileMenuBtn.focus();
+            }
         });
     }
     
@@ -161,44 +173,39 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // ==========================================================================
-    // Intersection Observer for Animations
+    // Scroll reveal
     // ==========================================================================
-    
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
-                observer.unobserve(entry.target);
-            }
+    // The reveal itself is pure CSS (see .reveal in app.css) so content is
+    // visible without JS. This only opts elements in, and bails out entirely
+    // for users who ask for reduced motion.
+
+    const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(
+            '.feature-card, .service-card, .stat-card, .why-us-item, '
+            + '.process-step, .merged-path, .merged-field, .merged-step'
+        ).forEach(function(el) {
+            el.classList.add('reveal');
+            observer.observe(el);
         });
-    }, observerOptions);
-    
-    // Observe elements
-    const animateElements = document.querySelectorAll(
-        '.feature-card, .service-card, .stat-card, .why-us-item, .process-step'
-    );
-    
-    animateElements.forEach(function(el) {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
-    
-    // Add animation class styles
-    const style = document.createElement('style');
-    style.textContent = `
-        .animate-in {
-            opacity: 1 !important;
-            transform: translateY(0) !important;
-        }
-    `;
-    document.head.appendChild(style);
+    }
     
     // ==========================================================================
     // Stats Counter Animation

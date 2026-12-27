@@ -4,3 +4,7 @@ https://www.iccjpn.com/*  https://iccjpn.com/:splat  301
 
 # Old private preview page → public haken page
 /haken-preview.html  /haken.html  301
+
+# Service detail page split out of the homepage (2026-12)
+/service.html   /company.html   301
+/service       /company.html   301

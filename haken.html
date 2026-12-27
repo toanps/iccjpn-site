@@ -86,7 +86,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261227a">
+    <link rel="stylesheet" href="css/app.css?v=20261227b">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0CHSYTLVM"></script>
@@ -98,6 +98,7 @@
     </script>
 </head>
 <body class="haken-page has-cta-bar">
+    <a class="skip-link" href="#main">本文へスキップ</a>
     <!-- Header -->
     <header class="header" id="header">
         <div class="container">
@@ -106,15 +107,16 @@
                     <img src="images/logo.png" alt="ICC JAPAN" class="logo-image">
                     <span class="logo-text">ICC JAPAN</span>
                 </a>
-                <button class="mobile-menu-btn" aria-label="メニュー" id="mobileMenuBtn">
+                <button class="mobile-menu-btn" aria-label="メニュー" aria-expanded="false" aria-controls="nav" id="mobileMenuBtn">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
-                <nav class="nav" id="nav">
+                <nav class="nav" id="nav" aria-label="メインメニュー">
                     <ul class="nav-list">
                         <li><a href="/#services">サービス</a></li>
                         <li><a href="/haken.html" aria-current="page">派遣事業</a></li>
+                        <li><a href="/company.html">会社案内</a></li>
                         <li><a href="/#pricing">料金</a></li>
                         <li><a href="/faq.html">FAQ</a></li>
                         <li><a href="/news.html">ニュース</a></li>
@@ -160,14 +162,14 @@
 
                 <div class="haken-audience-grid">
                     <article class="haken-audience-card haken-audience-company">
-                        <span class="haken-card-icon" aria-hidden="true">🏭</span>
+                        <span class="haken-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20V10l5 3V10l5 3V10l5 3v7z"/><path d="M3 20h18"/><path d="M7 20v-3"/><path d="M12 20v-3"/><path d="M17 20v-3"/></svg></span>
                         <p class="haken-card-kicker">FOR COMPANIES</p>
                         <h3>大量の外国人アルバイトをお探しの企業様</h3>
                         <p>急な増産、繁忙期、慢性的な人手不足など、必要な人数とシフトに合わせて人材をご提案します。</p>
                         <a class="btn btn-primary" href="/#contact">企業様のご相談はこちら</a>
                     </article>
                     <article class="haken-audience-card haken-audience-worker">
-                        <span class="haken-card-icon" aria-hidden="true">🙋</span>
+                        <span class="haken-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.4 3.1-5.6 7-5.6s7 2.2 7 5.6"/></svg></span>
                         <p class="haken-card-kicker">FOR JOB SEEKERS</p>
                         <h3>アルバイトをお探しの外国人の方</h3>
                         <p>アルバイトのお仕事をお探しの方も、お気軽にお問い合わせください。ご希望に合う仕事をご案内します。</p>
@@ -272,6 +274,6 @@
     <div class="mobile-cta-bar">
         <a href="/#contact" class="btn btn-primary btn-lg">お問い合わせ</a>
     </div>
-    <script src="js/main.js?v=20261227a" defer></script>
+    <script src="js/main.js?v=20261227b" defer></script>
 </body>
 </html>

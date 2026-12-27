@@ -31,7 +31,7 @@
     
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261227a">
+    <link rel="stylesheet" href="css/app.css?v=20261227b">
     
     <!-- Google tag (gtag.js) -->
     <!-- Get your ID from: https://analytics.google.com → Admin → Data Streams -->
@@ -44,6 +44,7 @@
     </script>
 </head>
 <body class="has-cta-bar">
+    <a class="skip-link" href="#main">本文へスキップ</a>
     <!-- Header -->
     <header class="header" id="header">
         <div class="container">
@@ -52,17 +53,18 @@
                     <img src="images/logo.png" alt="ICC JAPAN" class="logo-image">
                     <span class="logo-text">ICC JAPAN</span>
                 </a>
-                <button class="mobile-menu-btn" aria-label="メニュー" id="mobileMenuBtn">
+                <button class="mobile-menu-btn" aria-label="メニュー" aria-expanded="false" aria-controls="nav" id="mobileMenuBtn">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
-                <nav class="nav" id="nav">
+                <nav class="nav" id="nav" aria-label="メインメニュー">
                     <ul class="nav-list">
                         <li><a href="/#services">サービス</a></li>
                         <li><a href="/haken.html">派遣事業</a></li>
+                        <li><a href="/company.html">会社案内</a></li>
                         <li><a href="/#pricing">料金</a></li>
-                        <li><a href="/faq.html">FAQ</a></li>
+                        <li><a href="/faq.html" aria-current="page">FAQ</a></li>
                         <li><a href="/news.html">ニュース</a></li>
                         <li><a href="/#contact" class="btn btn-primary">お問い合わせ</a></li>
                     </ul>
@@ -72,6 +74,7 @@
     </header>
 
     <!-- FAQ Hero -->
+    <main id="main">
     <section class="page-hero">
         <div class="container">
             <h1>よくある質問</h1>
@@ -85,7 +88,7 @@
             
             <!-- Category: Cost & Budget -->
             <div class="faq-category">
-                <h2 class="faq-category-title">💰 費用・コストについて</h2>
+                <h2 class="faq-category-title"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 8l3 4 3-4"/><path d="M12 12v5"/><path d="M9 13h6"/><path d="M9 16h6"/></svg> 費用・コストについて</h2>
                 
                 <div class="faq-item">
                     <h3 class="faq-question">外国人材を採用する際のコストはどのくらいかかりますか？</h3>
@@ -368,6 +371,7 @@
 
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -452,6 +456,6 @@
     <div class="mobile-cta-bar">
         <a href="/#contact" class="btn btn-primary btn-lg">無料相談はこちら</a>
     </div>
-    <script src="js/main.js?v=20261227a" defer></script>
+    <script src="js/main.js?v=20261227b" defer></script>
 </body>
 </html>

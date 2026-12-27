@@ -20,7 +20,10 @@ BASE = "https://iccjpn.com"
 SITE_NAME = "株式会社ICC JAPAN（ICC JAPAN）"
 
 PAGES = [
-    ("index.html", "/", "トップページ／会社概要", "Vietnamese engineer recruitment, company profile, services, pricing, contact"),
+    ("index.html", "/", "トップページ／外国人材の採用・派遣",
+     "Merged recruitment + staffing entry point, track record, pricing, company profile, contact"),
+    ("company.html", "/company", "サービス詳細",
+     "Engineer placement, technical intern training, Specified Skilled Worker, offshore IT team, why ICC JAPAN"),
     ("haken.html", "/haken", "人材派遣事業（労働者派遣）", "Licensed worker dispatching, license 派27-305782"),
     ("faq.html", "/faq", "よくある質問", "Cost, Japanese level, visa, hiring process FAQ"),
     ("news.html", "/news", "最新ニュース", "Immigration and foreign-employment policy updates"),
