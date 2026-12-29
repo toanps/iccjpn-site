@@ -7,11 +7,11 @@
    -------------------------------------------------------------------------- */
 :root {
     /* Colors - Vietnam & Japan inspired */
-    --color-primary: #DA251D;       /* Vietnam red */
-    --color-primary-dark: #B71C1C;
-    --color-primary-light: #EF5350;
-    --color-secondary: #BC002D;     /* Japan red */
-    --color-accent: #FFD700;        /* Gold accent */
+    --color-primary: #0B2A66;       /* ICC navy */
+    --color-primary-dark: #071D47;
+    --color-primary-light: #2E5FBF;
+    --color-secondary: #1B4A9C;     /* ICC blue */
+    --color-accent: #F4B740;        /* Gold accent */
     
     /* Neutrals */
     --color-dark: #1A1A2E;
@@ -268,7 +268,7 @@ ul, ol {
     display: flex;
     align-items: center;
     padding: 100px 0 60px;
-    background: linear-gradient(135deg, #FFFFFF 0%, #F8F9FA 50%, #E8F5E9 100%);
+    background: linear-gradient(135deg, #FFFFFF 0%, #F7F8FB 50%, #EEF2FC 100%);
     overflow: hidden;
 }
 
@@ -279,8 +279,8 @@ ul, ol {
     right: 0;
     bottom: 0;
     background-image: 
-        radial-gradient(circle at 20% 80%, rgba(218, 37, 29, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(76, 175, 80, 0.05) 0%, transparent 50%);
+        radial-gradient(circle at 20% 80%, rgba(11, 42, 102, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(11, 42, 102, 0.05) 0%, transparent 50%);
     pointer-events: none;
 }
 
@@ -948,7 +948,7 @@ ul, ol {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(218, 37, 29, 0.1);
+    box-shadow: 0 0 0 3px rgba(11, 42, 102, 0.1);
 }
 
 .form-group textarea {
@@ -1284,7 +1284,7 @@ ul, ol {
 }
 
 .news-label-important {
-    background-color: #FF5252;
+    background-color: #0B2A66;
     color: var(--color-white);
 }
 
@@ -1294,7 +1294,7 @@ ul, ol {
 }
 
 .news-label-update {
-    background-color: #4CAF50;
+    background-color: #15803D;
     color: var(--color-white);
 }
 
@@ -2184,10 +2184,10 @@ ul, ol {
     --surface-sunken: #EFF2F7;
 
     /* Brand (unchanged identity, refreshed ramp) */
-    --brand-50: #FFF1F0;
-    --brand-100: #FFE0DD;
-    --brand-600: #DA251D;
-    --brand-700: #B71C1C;
+    --brand-50: #EEF2FC;
+    --brand-100: #DCE4F7;
+    --brand-600: #0B2A66;
+    --brand-700: #071D47;
 
     /* Shape */
     --radius-xs: 6px;
@@ -2230,7 +2230,7 @@ h1, h2, h3, h4 {
 p { text-wrap: pretty; }
 
 :where(a, button, input, select, textarea, summary):focus-visible {
-    outline: 3px solid rgba(218, 37, 29, .45);
+    outline: 3px solid rgba(11, 42, 102, .45);
     outline-offset: 2px;
     border-radius: var(--radius-xs);
 }
@@ -2294,7 +2294,7 @@ p { text-wrap: pretty; }
 }
 
 .btn-primary {
-    background-image: linear-gradient(180deg, #E4342C 0%, var(--brand-600) 55%, var(--brand-700) 100%);
+    background-image: linear-gradient(180deg, #2E5FBF 0%, var(--brand-600) 55%, var(--brand-700) 100%);
     border-color: transparent;
 }
 
@@ -2326,7 +2326,7 @@ p { text-wrap: pretty; }
     min-height: min(100svh, 900px);
     padding: calc(var(--header-h) + clamp(2rem, 6vw, 4.5rem)) 0 clamp(3rem, 7vw, 5rem);
     background:
-        radial-gradient(1100px 520px at 12% -10%, #FFF1F0 0%, rgba(255, 241, 240, 0) 60%),
+        radial-gradient(1100px 520px at 12% -10%, #EEF2FC 0%, rgba(238, 242, 252, 0) 60%),
         radial-gradient(900px 480px at 92% 8%, #EEF4FF 0%, rgba(238, 244, 255, 0) 62%),
         linear-gradient(180deg, #FFFFFF 0%, #F7F8FB 100%);
 }
@@ -2461,7 +2461,7 @@ p { text-wrap: pretty; }
     .why-us-item:hover {
         transform: translateY(-4px);
         box-shadow: var(--elev-3);
-        border-color: #F3D6D4;
+        border-color: #DCE4F7;
     }
 }
 
@@ -2480,7 +2480,7 @@ p { text-wrap: pretty; }
     position: absolute;
     inset: 0 auto 0 0;
     width: 4px;
-    background: linear-gradient(180deg, var(--brand-600), #FF8A65);
+    background: linear-gradient(180deg, var(--brand-600), #2E5FBF);
     border-radius: var(--radius-lg) 0 0 var(--radius-lg);
 }
 
@@ -2491,7 +2491,7 @@ p { text-wrap: pretty; }
 /* ------------------------------------------------------------- Track record */
 .track-record {
     background:
-        radial-gradient(800px 400px at 85% 0%, rgba(218, 37, 29, .28) 0%, rgba(218, 37, 29, 0) 60%),
+        radial-gradient(800px 400px at 85% 0%, rgba(46, 95, 191, .38) 0%, rgba(46, 95, 191, 0) 60%),
         linear-gradient(160deg, #0B1220 0%, #111C33 55%, #16233D 100%);
 }
 
@@ -2503,7 +2503,7 @@ p { text-wrap: pretty; }
     box-shadow: none;
 }
 
-.stat-number-lg { color: #FFD166; font-size: clamp(2.1rem, 4.5vw, 2.75rem); }
+.stat-number-lg { color: #9FC2FF; font-size: clamp(2.1rem, 4.5vw, 2.75rem); }
 .stat-icon { font-size: 1.9rem; }
 
 .industry-tag {
@@ -2542,9 +2542,9 @@ p { text-wrap: pretty; }
 }
 
 .step-number {
-    background-image: linear-gradient(180deg, #E4342C, var(--brand-700));
+    background-image: linear-gradient(180deg, #1B4A9C, var(--brand-700));
     font-size: 1.125rem;
-    box-shadow: 0 6px 16px -6px rgba(218, 37, 29, .55);
+    box-shadow: 0 6px 16px -6px rgba(11, 42, 102, .55);
 }
 
 .step-content h3 { font-size: 1.0625rem; }
@@ -2570,7 +2570,7 @@ p { text-wrap: pretty; }
 /* ----------------------------------------------------------------- Contact */
 .contact {
     background:
-        radial-gradient(700px 380px at 12% 0%, rgba(218, 37, 29, .22) 0%, rgba(218, 37, 29, 0) 62%),
+        radial-gradient(700px 380px at 12% 0%, rgba(46, 95, 191, .30) 0%, rgba(11, 42, 102, 0) 62%),
         linear-gradient(160deg, #0B1220 0%, #111C33 100%);
 }
 
@@ -2595,10 +2595,10 @@ p { text-wrap: pretty; }
 .form-group select:focus,
 .form-group textarea:focus {
     border-color: var(--brand-600);
-    box-shadow: 0 0 0 3px rgba(218, 37, 29, .12);
+    box-shadow: 0 0 0 3px rgba(11, 42, 102, .12);
 }
 
-.contact-email { color: #FFD166; word-break: break-word; }
+.contact-email { color: #9FC2FF; word-break: break-word; }
 
 /* ------------------------------------------------------------------ Footer */
 .footer {

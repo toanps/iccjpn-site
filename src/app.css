@@ -28,7 +28,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   ICC JAPAN theme — brand red from the corporate palette (#DA251D)
+   ICC JAPAN theme — brand navy from the corporate palette (#0B2A66)
    -------------------------------------------------------------------------- */
 @plugin "daisyui/theme" {
     name: "icc";
@@ -41,7 +41,7 @@
     --color-base-300: #eceef4;
     --color-base-content: #0f172a;
 
-    --color-primary: #da251d;
+    --color-primary: #0b2a66;
     --color-primary-content: #ffffff;
     --color-secondary: #0b1220;
     --color-secondary-content: #ffffff;
@@ -83,8 +83,8 @@
     --color-base-300: #16233d;
     --color-base-content: #eef2fb;
 
-    --color-primary: #ff5a4d;
-    --color-primary-content: #2a0705;
+    --color-primary: #4d82e0;
+    --color-primary-content: #06152e;
     --color-secondary: #ffffff;
     --color-secondary-content: #0b1220;
     --color-accent: #ffd166;
@@ -469,7 +469,7 @@
         padding: calc(var(--header-h, 64px) + clamp(1.5rem, 5vw, 3.5rem)) 0
                  clamp(2.5rem, 6vw, 4.5rem);
         background:
-            radial-gradient(1100px 520px at 12% -10%, #fff1f0 0%, rgba(255, 241, 240, 0) 60%),
+            radial-gradient(1100px 520px at 12% -10%, #eef2fc 0%, rgba(238, 242, 252, 0) 60%),
             radial-gradient(900px 480px at 92% 8%, #eef4ff 0%, rgba(238, 244, 255, 0) 62%),
             linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%);
     }
@@ -543,7 +543,7 @@
         font-size: clamp(1.25rem, 4.4vw, 2.05rem);
         font-weight: 800;
         line-height: 1.15;
-        color: var(--brand-600, #da251d);
+        color: var(--brand-600, #0b2a66);
     }
 
     .home-hero .stat-number small {
