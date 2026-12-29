@@ -121,6 +121,50 @@
         padding-block: clamp(3.25rem, 7vw, 5.5rem);
     }
 
+    /* ----------------------------------------------------------------------
+       Dark bands — one foreground system for hero / track-record / contact
+       ----------------------------------------------------------------------
+       The legacy sheet sets `h1..h4 { color: var(--ink) }` globally, so a
+       heading on a navy band rendered near-black on navy (1.05:1). These
+       rules sit in the components layer, which is later than `legacy`, so
+       they win without !important and without per-page overrides.
+       Measured on #0B2A66: white 13.7:1 · #DCE4F7 10.7:1 · gold 7.6:1.
+    ---------------------------------------------------------------------- */
+    :is(.page-hero, .haken-hero, .vi-hero, .track-record, .contact, .haken-cta,
+        .haken-license-band, .footer) :is(h1, h2, h3, h4, h5, h6) {
+        color: inherit;
+    }
+
+    :is(.page-hero, .haken-hero, .vi-hero, .track-record, .contact, .haken-cta) :is(p, li, dd, dt) {
+        color: var(--dark-soft, #dce4f7);
+    }
+
+    :is(.page-hero, .haken-hero, .vi-hero, .track-record, .contact, .haken-cta) .eyebrow {
+        color: var(--dark-accent, #f4b740);
+    }
+
+    /* Inner-page hero: same shape as the homepage hero so the two read as one
+       system. The navy fill itself comes from css/legacy.css; this only keeps
+       the inner pages from inheriting the homepage's light gradient. */
+    .page-hero h1 {
+        font-size: clamp(1.75rem, 5vw, 3rem);
+        line-height: 1.28;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+    }
+
+    .page-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(700px 320px at 12% -30%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 62%);
+    }
+
+    .page-hero > * {
+        position: relative;
+    }
+
     .band-tight {
         padding-block: clamp(2.25rem, 4.5vw, 3.25rem);
     }
@@ -461,6 +505,9 @@
    and collapsed the headline to one character per line on phones.
    -------------------------------------------------------------------------- */
 @layer components {
+    /* The homepage hero is the same navy band as every inner-page hero.
+       Previously home was a pale gradient and inner pages were navy, which
+       made the site read as two different products. One band, one system. */
     .home-hero {
         position: relative;
         overflow: hidden;
@@ -468,11 +515,26 @@
         min-height: 0;
         padding: calc(var(--header-h, 64px) + clamp(1.5rem, 5vw, 3.5rem)) 0
                  clamp(2.5rem, 6vw, 4.5rem);
+        color: var(--color-white);
         background:
-            radial-gradient(1100px 520px at 12% -10%, #eef2fc 0%, rgba(238, 242, 252, 0) 60%),
-            radial-gradient(900px 480px at 92% 8%, #eef4ff 0%, rgba(238, 244, 255, 0) 62%),
-            linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%);
+            radial-gradient(900px 460px at 88% -18%, rgba(46, 95, 191, .55) 0%, rgba(46, 95, 191, 0) 62%),
+            radial-gradient(700px 380px at 6% 0%, rgba(46, 95, 191, .34) 0%, rgba(46, 95, 191, 0) 60%),
+            linear-gradient(135deg, var(--brand-600, #0b2a66) 0%, var(--brand-700, #071d47) 100%);
     }
+
+    .home-hero::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: rgba(255, 255, 255, .16);
+    }
+
+    .home-hero :is(h1, h2, h3) { color: inherit; }
+    .home-hero .hero-description,
+    .home-hero p.hero-description { color: var(--dark-soft, #dce4f7); }
 
     .home-hero .container { width: 100%; }
 
@@ -492,7 +554,7 @@
         font-weight: 800;
         line-height: 1.22;
         letter-spacing: -0.015em;
-        color: var(--ink, #0f172a);
+        color: inherit;
         word-break: normal;
         overflow-wrap: break-word;
     }
@@ -502,14 +564,15 @@
         margin: 0.75rem 0 0;
         font-size: clamp(0.94rem, 2.6vw, 1.125rem);
         line-height: 1.9;
-        color: var(--ink-soft, #475569);
+        color: var(--dark-soft, #dce4f7);
     }
 
     .home-hero .hero-image {
         margin: 1.5rem 0 0;
         border-radius: var(--radius-xl, 1.25rem);
         overflow: hidden;
-        box-shadow: var(--elev-3, 0 18px 40px -18px rgba(15, 23, 42, 0.35));
+        background: #ffffff;
+        box-shadow: 0 18px 40px -18px rgba(3, 10, 26, 0.55);
     }
 
     .home-hero .hero-image img {
@@ -533,17 +596,16 @@
         gap: 0.2rem;
         padding: 0.85rem 0.6rem;
         text-align: center;
-        background: rgba(255, 255, 255, 0.85);
-        border: 1px solid var(--line, #e6e9f0);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: var(--radius-md, 0.75rem);
-        box-shadow: var(--elev-1, 0 1px 2px rgba(15, 23, 42, 0.06));
     }
 
     .home-hero .stat-number {
         font-size: clamp(1.25rem, 4.4vw, 2.05rem);
         font-weight: 800;
         line-height: 1.15;
-        color: var(--brand-600, #0b2a66);
+        color: var(--dark-muted, #9fc2ff);
     }
 
     .home-hero .stat-number small {
@@ -554,7 +616,7 @@
     .home-hero .stat-label {
         font-size: clamp(0.7rem, 2.2vw, 0.8125rem);
         line-height: 1.35;
-        color: var(--ink-soft, #475569);
+        color: var(--dark-soft, #dce4f7);
     }
 
     .home-hero .hero-cta {
@@ -562,6 +624,26 @@
         flex-wrap: wrap;
         gap: 0.75rem;
         margin: 1.5rem 0 0;
+    }
+
+    /* On navy the default .btn-outline (navy text + navy border) disappears.
+       Light it up instead of asking each page to remember. */
+    :is(.home-hero, .page-hero, .haken-hero, .vi-hero, .track-record, .contact, .haken-cta) .btn-outline {
+        /* daisyUI's own .btn-outline in @layer daisyui paints
+           `color: var(--btn-rest-fg, var(--btn-color, ...))`, which is later in
+           the cascade than this layer. Driving the variable it reads is the
+           supported way to retheme it — no !important, no specificity war. */
+        --btn-rest-fg: #ffffff;
+        --btn-color: #ffffff;
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.62);
+        background-color: transparent;
+    }
+
+    :is(.home-hero, .page-hero, .haken-hero, .vi-hero, .track-record, .contact, .haken-cta) .btn-outline:hover {
+        color: var(--brand-700, #071d47);
+        background-color: #ffffff;
+        border-color: #ffffff;
     }
 
     @media (max-width: 480px) {

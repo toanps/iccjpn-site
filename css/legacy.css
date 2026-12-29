@@ -17,8 +17,8 @@
     --color-dark: #1A1A2E;
     --color-gray-900: #212121;
     --color-gray-800: #424242;
-    --color-gray-700: #616161;
-    --color-gray-600: #757575;
+    --color-gray-700: #4B5563; /* was #616161 */
+    --color-gray-600: #5C6678; /* was #757575 — 4.34:1 on #F7F8FB, fails AA */
     --color-gray-500: #9E9E9E;
     --color-gray-400: #BDBDBD;
     --color-gray-300: #E0E0E0;
@@ -704,7 +704,7 @@ ul, ol {
 
 .pricing-note {
     font-size: 0.8125rem;
-    color: var(--color-gray-600);
+    color: var(--ink-muted);
     margin-bottom: var(--spacing-lg);
     padding: var(--spacing-sm);
     background-color: var(--bg-section);
@@ -1080,10 +1080,26 @@ ul, ol {
    Page Hero (FAQ/News)
    -------------------------------------------------------------------------- */
 .page-hero {
-    padding: 120px 0 60px;
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem)) 0 clamp(2.75rem, 6vw, 4.75rem);
+    background:
+        radial-gradient(900px 420px at 88% -20%, rgba(46, 95, 191, .55) 0%, rgba(46, 95, 191, 0) 62%),
+        linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
     color: var(--color-white);
     text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* One shared hairline closes every navy band, so inner pages and the homepage
+   use the same transition instead of three different ones. */
+:is(.page-hero, .haken-hero, .vi-hero)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, .16);
 }
 
 .page-hero h1 {
@@ -1095,6 +1111,13 @@ ul, ol {
 .page-hero p {
     font-size: 1.125rem;
     color: rgba(255, 255, 255, 0.9);
+}
+
+/* Inner pages had no eyebrow, so the band read as a bare headline. One label
+   above the title gives them the same rhythm as the homepage. */
+.page-hero .eyebrow {
+    justify-content: center;
+    margin-bottom: .85rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -1289,7 +1312,7 @@ ul, ol {
 }
 
 .news-label-law {
-    background-color: #2196F3;
+    background-color: #1565C0; /* was #2196F3 — white on it was 3.12:1 */
     color: var(--color-white);
 }
 
@@ -1423,7 +1446,16 @@ ul, ol {
 .haken-strengths { background: var(--bg-section); padding: var(--spacing-xl); margin-top: var(--spacing-xxl); border-radius: var(--radius-lg); }
 .haken-strength-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-lg); }
 .haken-strength-list strong { color: var(--color-dark); display: block; margin-bottom: .5rem; }
-.haken-cta { margin-top: var(--spacing-xxl); padding: var(--spacing-xl); border-radius: var(--radius-lg); color: var(--color-white); background: var(--color-dark); text-align: center; }
+.haken-cta {
+    margin-top: var(--spacing-xxl);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    color: var(--color-white);
+    background:
+        radial-gradient(700px 340px at 85% 0%, rgba(46, 95, 191, .38) 0%, rgba(46, 95, 191, 0) 60%),
+        linear-gradient(160deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    text-align: center;
+}
 .haken-cta h2 { margin-bottom: .5rem; }
 .haken-cta p { margin-bottom: var(--spacing-md); color: rgba(255,255,255,.8); }
 
@@ -1433,9 +1465,10 @@ ul, ol {
 .haken-hero-en { margin-top: .75rem; font-size: .95rem !important; color: rgba(255, 255, 255, .78) !important; }
 
 .haken-license-band {
-    background: var(--color-dark);
+    background: linear-gradient(160deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
     color: var(--color-white);
-    padding: var(--spacing-lg) 0;
+    padding: clamp(1.1rem, 2.6vw, 1.6rem) 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
 }
 .haken-license-band .container {
     display: flex;
@@ -1917,7 +1950,7 @@ ul, ol {
 
 .vi-form-help {
     margin: -0.25rem 0 var(--spacing-md);
-    color: var(--color-gray-600);
+    color: var(--ink-muted);
     font-size: 0.9rem;
 }
 
@@ -2182,6 +2215,11 @@ ul, ol {
     --surface: #FFFFFF;
     --surface-alt: #F7F8FB;
     --surface-sunken: #EFF2F7;
+    /* Dark-surface foregrounds — measured against #0B2A66 */
+    --ink-muted: #5C6678;      /* 5.45:1 on #F7F8FB — was #757575 at 4.34:1 */
+    --dark-soft: #DCE4F7;      /* 10.7:1 — body copy on navy */
+    --dark-accent: #F4B740;    /*  7.6:1 — eyebrow / label on navy */
+    --dark-muted: #9FC2FF;     /*  7.6:1 — secondary figures on navy */
 
     /* Brand (unchanged identity, refreshed ramp) */
     --brand-50: #EEF2FC;
@@ -2226,6 +2264,30 @@ h1, h2, h3, h4 {
     line-height: 1.35;
     text-wrap: balance;
 }
+
+/* --------------------------------------------------------------------------
+   Dark surfaces — hero bands, track record, CTA islands, footer
+   --------------------------------------------------------------------------
+   The heading rule above is deliberately global, so any heading placed on a
+   navy band inherits --ink and renders near-black on navy (measured 1.05:1).
+   These selectors reassert a light foreground for the whole subtree, so a
+   heading never has to remember to opt in.
+   Measured: white/#0B2A66 13.7:1 · #DCE4F7 10.7:1 · gold 7.6:1.
+*/
+:is(.page-hero, .haken-hero, .vi-hero, .track-record, .contact, .haken-cta,
+    .haken-license-band, .footer) {
+    color: var(--surface);
+}
+
+:is(.page-hero, .haken-hero, .vi-hero, .track-record, .contact, .haken-cta,
+    .haken-license-band, .footer) :is(h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+}
+
+/* Body copy / eyebrow colours for these bands live in src/app.css `components`,
+   so they beat the component-layer .eyebrow rule. Only the inherited text
+   colour stays here. */
+
 
 p { text-wrap: pretty; }
 
@@ -2331,7 +2393,8 @@ p { text-wrap: pretty; }
         linear-gradient(180deg, #FFFFFF 0%, #F7F8FB 100%);
 }
 
-.hero-bg { opacity: .55; }
+/* The hero band is navy now; the old radial tints were tuned for white. */
+.hero-bg { display: none; }
 
 .hero-content { max-width: 46rem; }
 
@@ -2484,7 +2547,7 @@ p { text-wrap: pretty; }
     border-radius: var(--radius-lg) 0 0 var(--radius-lg);
 }
 
-.why-us-number { color: #EDF0F5; font-size: 3rem; top: .75rem; right: 1rem; }
+.why-us-number { color: #7B88A2; font-size: 3rem; top: .75rem; right: 1rem; }
 .why-us-item h3 { font-size: 1.125rem; }
 .why-us-item p { font-size: .9375rem; line-height: 1.85; }
 
