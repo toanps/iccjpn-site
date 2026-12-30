@@ -131,32 +131,38 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
-            // Basic validation
+            // Basic validation — errors surface inline, on the field itself
             const requiredFields = contactForm.querySelectorAll('[required]');
             let isValid = true;
-            
+            let firstInvalid = null;
+
             requiredFields.forEach(function(field) {
                 if (!field.value.trim()) {
                     isValid = false;
-                    field.style.borderColor = '#DA251D';
+                    field.setAttribute('aria-invalid', 'true');
+                    if (!firstInvalid) firstInvalid = field;
                 } else {
-                    field.style.borderColor = '#E0E0E0';
+                    field.removeAttribute('aria-invalid');
                 }
             });
-            
+
             // Email validation
             const emailField = contactForm.querySelector('#email');
             if (emailField && emailField.value) {
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                 if (!emailRegex.test(emailField.value)) {
                     isValid = false;
-                    emailField.style.borderColor = '#DA251D';
+                    emailField.setAttribute('aria-invalid', 'true');
+                    if (!firstInvalid) firstInvalid = emailField;
                 }
             }
-            
+
             if (!isValid) {
                 e.preventDefault();
-                alert('必須項目をすべてご入力ください。');
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                    firstInvalid.reportValidity();
+                }
                 return false;
             }
             
@@ -164,10 +170,10 @@ document.addEventListener('DOMContentLoaded', function() {
             // Form will POST and redirect via Netlify
         });
         
-        // Clear error styling on input
+        // Clear error state on input
         contactForm.querySelectorAll('input, textarea, select').forEach(function(field) {
             field.addEventListener('input', function() {
-                this.style.borderColor = '#E0E0E0';
+                this.removeAttribute('aria-invalid');
             });
         });
     }
@@ -205,51 +211,6 @@ document.addEventListener('DOMContentLoaded', function() {
             el.classList.add('reveal');
             observer.observe(el);
         });
-    }
-    
-    // ==========================================================================
-    // Stats Counter Animation
-    // ==========================================================================
-    
-    function animateCounter(element, target, suffix = '') {
-        const duration = 2000;
-        const start = 0;
-        const increment = target / (duration / 16);
-        let current = start;
-        
-        const timer = setInterval(function() {
-            current += increment;
-            if (current >= target) {
-                current = target;
-                clearInterval(timer);
-            }
-            element.textContent = Math.floor(current) + suffix;
-        }, 16);
-    }
-    
-    // Observe stats for animation
-    const statsObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                const statCards = entry.target.querySelectorAll('.stat-number-lg');
-                statCards.forEach(function(stat) {
-                    const text = stat.textContent;
-                    const number = parseInt(text);
-                    const suffix = text.replace(/[0-9]/g, '');
-                    
-                    if (!isNaN(number) && !stat.dataset.animated) {
-                        stat.dataset.animated = 'true';
-                        animateCounter(stat, number, suffix);
-                    }
-                });
-                statsObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-    
-    const statsSection = document.querySelector('.stats-showcase');
-    if (statsSection) {
-        statsObserver.observe(statsSection);
     }
     
     // ==========================================================================

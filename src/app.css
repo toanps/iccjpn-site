@@ -192,7 +192,7 @@
     /* Heading clamp used by section titles. */
     .heading-ja {
         font-size: clamp(1.5rem, 3.1vw, 2.25rem);
-        font-weight: 800;
+        font-weight: 700;
         line-height: 1.28;
         letter-spacing: -0.015em;
         text-wrap: balance;
@@ -255,7 +255,7 @@
 
     .merged-hero-title {
         font-size: clamp(1.35rem, 2.6vw, 1.9rem);
-        font-weight: 800;
+        font-weight: 700;
         line-height: 1.4;
         margin-bottom: 1rem;
         color: var(--color-base-content);
@@ -295,7 +295,7 @@
 
     .merged-path-kicker {
         font-size: 0.75rem;
-        font-weight: 800;
+        font-weight: 700;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--color-primary);
@@ -304,7 +304,7 @@
 
     .merged-path h3 {
         font-size: 1.2rem;
-        font-weight: 800;
+        font-weight: 700;
         margin-bottom: 0.75rem;
     }
 
@@ -403,7 +403,7 @@
     .merged-step-no {
         display: inline-block;
         font-variant-numeric: tabular-nums;
-        font-weight: 800;
+        font-weight: 700;
         font-size: 0.8rem;
         letter-spacing: 0.08em;
         color: var(--color-primary);
@@ -412,7 +412,7 @@
 
     .merged-step h4 {
         font-size: 1rem;
-        font-weight: 800;
+        font-weight: 700;
         margin-bottom: 0.4rem;
     }
 
@@ -489,7 +489,7 @@
 
     .merged-why-item h4 {
         font-size: 1rem;
-        font-weight: 800;
+        font-weight: 700;
         margin-bottom: 0.4rem;
     }
 
@@ -551,7 +551,7 @@
     .home-hero .hero-title-main {
         display: block;
         font-size: clamp(1.6rem, 5.6vw, 3.4rem);
-        font-weight: 800;
+        font-weight: 700;
         line-height: 1.22;
         letter-spacing: -0.015em;
         color: inherit;
@@ -603,7 +603,7 @@
 
     .home-hero .stat-number {
         font-size: clamp(1.25rem, 4.4vw, 2.05rem);
-        font-weight: 800;
+        font-weight: 700;
         line-height: 1.15;
         color: var(--dark-muted, #9fc2ff);
     }
@@ -671,5 +671,685 @@
             padding: 0.55rem 0.7rem;
             font-size: 0.82rem;
         }
+    }
+}
+
+/* ==========================================================================
+   UI polish pass — 2026-12-30 (unslop, UI only; no copy/data changes)
+   --------------------------------------------------------------------------
+   Direction: grounded, plainspoken, accountable · sheet steel, bend lines,
+   work gloves, Osaka · signature: a 1px steel-blue fold rule with a 6px 45°
+   tick before every eyebrow.
+
+   Everything here sits in `components`, which is later than `legacy`, so it
+   overrides the pre-2026 sheet without !important.
+   ========================================================================== */
+@layer components {
+    :root {
+        /* One rhythm token for every band. 4px grid: 56 / 80 */
+        --section-y: clamp(3.5rem, 6vw, 5rem);
+        /* Radii scale — cards 12, controls 10, panels 16, tags 4 */
+        --ui-radius-card: 12px;
+        --ui-radius-control: 10px;
+        --ui-radius-panel: 16px;
+        --ui-radius-tag: 4px;
+        /* Two navy surfaces + hairlines. Nothing else. */
+        --ui-navy-deep: #0b1220;
+        --ui-navy-raised: #16233d;
+        --ui-hairline: rgba(255, 255, 255, 0.09);
+        --ui-figure: #eef2fb;
+        /* One easing curve */
+        --ui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ui-dur-feedback: 160ms;
+        --ui-dur-enter: 240ms;
+    }
+
+    /* ----------------------------------------------------------------------
+       1. Spacing — one scale, equal things equal
+    ---------------------------------------------------------------------- */
+    .band,
+    .section {
+        padding-block: var(--section-y);
+    }
+
+    .section-header {
+        margin-bottom: clamp(2rem, 4vw, 2.5rem);
+    }
+
+    .merged-step {
+        padding: 20px;
+    }
+
+    .industry-tags {
+        gap: 8px;
+        margin-bottom: 32px;
+    }
+
+    .industry-tag {
+        padding: 8px 12px;
+    }
+
+    .home-hero .hero-stats {
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .home-hero .stat-item {
+        padding: 16px;
+    }
+
+    .merged-path {
+        padding: 24px;
+    }
+
+    .merged-why-item {
+        padding: 20px;
+    }
+
+    .pricing-amount--support {
+        margin-top: 16px;
+    }
+
+    /* ----------------------------------------------------------------------
+       2. Color — one accent (gold on navy only), two surfaces, hairlines
+    ---------------------------------------------------------------------- */
+    /* Bands: solid deep navy, no hue washes, no coloured glows */
+    :is(.home-hero, .page-hero, .haken-hero, .vi-hero, .haken-license-band,
+        .haken-cta, .track-record, .contact, .footer) {
+        background: var(--ui-navy-deep);
+    }
+
+    .page-hero::before {
+        display: none;
+    }
+
+    /* Figures read as text, not as a second accent */
+    :is(.stat-number, .stat-number-lg, .contact-email, .vi-hero-stat strong),
+    .home-hero .stat-number {
+        color: var(--ui-figure);
+    }
+
+    .stat-desc,
+    .home-hero .stat-label {
+        color: var(--dark-soft, #dce4f7);
+    }
+
+    /* Cards on navy: solid raised surface + hairline, no glass, no shadow */
+    :is(.stat-card) {
+        background: var(--ui-navy-raised);
+        border: 1px solid var(--ui-hairline);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .home-hero .stat-item {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+
+    /* Buttons: flat navy, no gradient, no coloured shadow */
+    .btn-primary {
+        background-color: var(--color-primary);
+        background-image: none;
+    }
+
+    .btn-primary:hover {
+        background-color: #071d47;
+        background-image: none;
+    }
+
+    .contact-email:hover {
+        color: #ffffff;
+    }
+
+    /* ----------------------------------------------------------------------
+       3. Icons — one size, one stroke
+    ---------------------------------------------------------------------- */
+    .merged-why-icon svg,
+    .contact-icon svg,
+    .pricing-check svg,
+    .back-to-top svg {
+        display: block;
+    }
+
+    .merged-why-icon {
+        color: var(--color-primary);
+        margin-bottom: 12px;
+    }
+
+    .pricing-check {
+        display: inline-flex;
+        align-items: center;
+        color: var(--color-primary);
+        flex: 0 0 auto;
+    }
+
+    .pricing-features li {
+        gap: 12px;
+    }
+
+    /* ----------------------------------------------------------------------
+       5. Type — eight sizes: 13 / 14 / 15 / 16 / 18 / 20 / 24 / 32
+    ---------------------------------------------------------------------- */
+    body {
+        font-size: 1rem;
+        line-height: 1.8;
+        letter-spacing: 0;
+        line-break: strict;
+    }
+
+    :is(h1, h2) {
+        text-wrap: balance;
+    }
+
+    /* Small labels: 13 */
+    :is(.eyebrow, .merged-path-kicker, .merged-step-no, .stat-desc,
+        .pricing-note, .footer-bottom p) {
+        font-size: 0.8125rem;
+        letter-spacing: 0;
+    }
+
+    /* Meta: 14 */
+    :is(.merged-note, .merged-step p, .merged-why-item p, .track-record-note,
+        .industries-note, .merged-field figcaption span, .contact-detail p,
+        .pricing-features li, .pricing-badge, .about-table th) {
+        font-size: 0.875rem;
+        letter-spacing: 0;
+    }
+
+    /* Body: 15 */
+    :is(.merged-list li, .merged-path-fee, .merged-path > p, .merged-hero-copy p,
+        .about-message p, .about-table td, .pricing-base) {
+        font-size: 0.9375rem;
+    }
+
+    /* Body large: 16 */
+    :is(.merged-step h4, .merged-why-item h4, .contact-detail h4, .section-subtitle,
+        .hero-description, .merged-hero-sign) {
+        font-size: 1rem;
+    }
+
+    /* Heading small: 18 */
+    .merged-path h3 {
+        font-size: 1.125rem;
+    }
+
+    /* Heading: 20 */
+    :is(.industries-served h3, .merged-hero-title, .contact-email,
+        .pricing-unit) {
+        font-size: 1.25rem;
+        line-height: 1.5;
+    }
+
+    /* Section heading: 24 */
+    :is(.section-title, .page-hero h1, .haken-hero h1, .faq-category-title) {
+        font-size: 1.5rem;
+        line-height: 1.4;
+        letter-spacing: -0.01em;
+        font-weight: 700;
+    }
+
+    /* Display: 32 */
+    .home-hero .hero-title-main {
+        font-size: 2rem;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+        font-weight: 700;
+    }
+
+    .home-hero .stat-number {
+        font-size: 1.5rem;
+        line-height: 1.2;
+        letter-spacing: 0;
+    }
+
+    .home-hero .stat-number small {
+        font-size: 0.75em;
+        letter-spacing: 0;
+    }
+
+    .home-hero .stat-label {
+        font-size: 0.8125rem;
+    }
+
+    .stat-number-lg {
+        font-size: 2rem;
+        line-height: 1.1;
+        letter-spacing: 0;
+    }
+
+    .stat-number-lg span {
+        font-size: 1rem;
+        letter-spacing: 0;
+    }
+
+    .pricing-percent {
+        font-size: 2rem;
+        line-height: 1;
+        letter-spacing: -0.01em;
+    }
+
+    .pricing-amount--support .pricing-percent {
+        font-size: 1.5rem;
+    }
+
+    .pricing-amount--support .pricing-unit {
+        font-size: 1rem;
+    }
+
+    /* Figures: tabular, one format */
+    :is(.stat-number, .stat-number-lg, .pricing-percent, .pricing-unit, .num,
+        .merged-path-fee strong, .merged-step-no, .hero-stats .stat-number) {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Mobile display sizes stay on the same scale */
+    @media (max-width: 640px) {
+        .home-hero .hero-title-main {
+            font-size: 1.5rem;
+            line-height: 1.4;
+        }
+
+        :is(.merged-hero-title, .contact-email) {
+            font-size: 1.125rem;
+        }
+
+        :is(.section-title, .page-hero h1, .haken-hero h1, .faq-category-title) {
+            font-size: 1.25rem;
+        }
+
+        .pricing-percent {
+            font-size: 2rem;
+        }
+    }
+
+    /* ----------------------------------------------------------------------
+       6. Layout — asymmetric hero split, four stats, quiet label/value row
+    ---------------------------------------------------------------------- */
+    .home-hero .hero-content {
+        max-width: none;
+    }
+
+    .hero-copy {
+        min-width: 0;
+    }
+
+    .home-hero .hero-image {
+        margin: 24px 0 0;
+        border-radius: var(--ui-radius-panel);
+        border: 1px solid var(--ui-hairline);
+        box-shadow: none;
+    }
+
+    @media (min-width: 900px) {
+        .home-hero .hero-content {
+            display: grid;
+            grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+            column-gap: clamp(2rem, 4vw, 3.5rem);
+            row-gap: clamp(1.5rem, 3vw, 2rem);
+            align-items: center;
+        }
+
+        .hero-copy {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .home-hero .hero-image {
+            grid-column: 2;
+            grid-row: 1;
+            margin: 0;
+        }
+
+        .home-hero .hero-stats {
+            grid-column: 1 / -1;
+            grid-row: 2;
+        }
+
+        /* The certificate is its own column; it must not keep the stacked
+           top margin that the mobile layout needs. */
+        .hero-cert {
+            grid-column: 2;
+            grid-row: 1;
+            margin: 0;
+            align-self: center;
+        }
+    }
+
+    /* Hero stats: a quiet row of label/value pairs, hairline separators */
+    .home-hero .hero-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        margin-top: 32px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .home-hero .stat-item {
+        flex: 1 1 0;
+        min-width: 0;
+        border-radius: 0;
+        padding: 0 24px;
+        text-align: left;
+    }
+
+    .home-hero .stat-item:first-child {
+        padding-left: 0;
+    }
+
+    .home-hero .stat-item + .stat-item {
+        border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .home-hero .stat-label {
+        margin-top: 4px;
+        color: var(--dark-soft, #dce4f7);
+    }
+
+    @media (max-width: 640px) {
+        .home-hero .hero-stats {
+            display: block;
+            margin-top: 24px;
+            padding-top: 0;
+            border-top: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .home-hero .stat-item {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            border-radius: 0;
+            padding: 12px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .home-hero .stat-item:first-child {
+            padding-left: 0;
+        }
+
+        .home-hero .stat-item + .stat-item {
+            border-left: 0;
+        }
+
+        .home-hero .stat-label {
+            margin-top: 0;
+            text-align: right;
+        }
+    }
+
+
+    /* Track record: 4 across on wide, 2×2 below — never an orphan card */
+    .stats-showcase {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    @media (min-width: 1200px) {
+        .stats-showcase {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    .stat-card {
+        padding: 24px;
+        border-radius: var(--ui-radius-card);
+        text-align: left;
+    }
+
+    /* ----------------------------------------------------------------------
+       7. Details — radii, focus, named transitions
+    ---------------------------------------------------------------------- */
+    .btn,
+    .btn-block,
+    .nav-list .btn,
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        border-radius: var(--ui-radius-control);
+    }
+
+    :is(.stat-card, .merged-path, .merged-step, .merged-why-item, .merged-field,
+        .about-table, .about-message, .pricing-note, .contact-form-wrapper) {
+        border-radius: var(--ui-radius-card);
+    }
+
+    :is(.pricing-card, .home-hero .hero-image, .merged-hero-media,
+        .merged-license-band, .haken-license-band) {
+        border-radius: var(--ui-radius-panel);
+    }
+
+    .pricing-card {
+        padding: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .industry-tag {
+        border-radius: var(--ui-radius-tag);
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: var(--dark-soft, #dce4f7);
+        font-weight: 500;
+    }
+
+    .pricing-badge {
+        border-radius: var(--ui-radius-tag);
+        background: var(--color-primary);
+        background-image: none;
+    }
+
+    .merged-hero-media {
+        box-shadow: none;
+        border: 1px solid var(--line, #e4e7ec);
+    }
+
+    /* Validation state — red edge on the field itself, no modal, no copy */
+    .contact-form .form-group :is(input, select, textarea):user-invalid,
+    .contact-form .form-group :is(input, select, textarea)[aria-invalid="true"] {
+        border-color: #b71c1c;
+        box-shadow: 0 0 0 3px rgba(183, 28, 28, 0.1);
+    }
+
+    /* Focus: 2px accent ring, 2px offset, on everything interactive */
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    :is(.home-hero, .page-hero, .haken-hero, .vi-hero, .track-record, .contact,
+        .haken-cta, .haken-license-band, .footer)
+        :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline-color: #f4b740;
+    }
+
+    /* Named transitions only */
+    :is(.btn, .header, .nav-list a, .feature-card, .service-card, .why-us-item,
+        .back-to-top) {
+        transition:
+            background-color var(--ui-dur-feedback) var(--ui-ease),
+            border-color var(--ui-dur-feedback) var(--ui-ease),
+            color var(--ui-dur-feedback) var(--ui-ease),
+            transform var(--ui-dur-feedback) var(--ui-ease),
+            box-shadow var(--ui-dur-feedback) var(--ui-ease);
+    }
+
+    /* ----------------------------------------------------------------------
+       9. Motion — no hover lift, no loop, one entrance
+    ---------------------------------------------------------------------- */
+    @media (hover: hover) {
+        :is(.feature-card, .service-card, .why-us-item):hover {
+            transform: none;
+            box-shadow: none;
+            border-color: #dce4f7;
+            background-color: #fbfcfe;
+        }
+    }
+
+    .service-card:hover {
+        transform: none;
+    }
+
+    .btn:hover,
+    .back-to-top:hover {
+        transform: none;
+    }
+
+    .btn {
+        box-shadow: none;
+    }
+
+    .mobile-cta-bar {
+        animation-duration: var(--ui-dur-enter);
+        animation-timing-function: var(--ui-ease);
+    }
+
+    .reveal {
+        transition:
+            opacity var(--ui-dur-enter) var(--ui-ease),
+            transform var(--ui-dur-enter) var(--ui-ease);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Hero licence certificate — replaces the cartoon hero illustration.
+   The signature: a 1px steel-blue fold rule with a 6px 45° tick.
+   Content is the two already-published licence numbers; nothing new.
+   -------------------------------------------------------------------------- */
+@layer components {
+    .hero-cert {
+        position: relative;
+        margin: 0;
+        padding: 24px;
+        border: 1px solid var(--ui-hairline);
+        border-radius: var(--ui-radius-panel);
+        background: var(--ui-navy-raised);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* the fold line */
+    .hero-cert::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.32) 0 24px,
+            rgba(255, 255, 255, 0.10) 24px 100%
+        );
+    }
+
+    .hero-cert::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 24px;
+        width: 6px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.6);
+        transform: rotate(-45deg);
+        transform-origin: left center;
+    }
+
+    .hero-cert-label {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--dark-soft, #dce4f7);
+        margin: 0 0 16px;
+    }
+
+    .hero-cert-list {
+        display: grid;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .hero-cert-list li {
+        display: grid;
+        gap: 4px;
+        padding-top: 16px;
+        border-top: 1px solid var(--ui-hairline);
+    }
+
+    .hero-cert-list li:first-child {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .hero-cert-type {
+        font-size: 13px;
+        color: var(--dark-soft, #dce4f7);
+    }
+
+    .hero-cert-no {
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: var(--ui-figure);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .hero-cert-issuer {
+        margin: 16px 0 0;
+        padding-top: 16px;
+        border-top: 1px solid var(--ui-hairline);
+        font-size: 13px;
+        color: var(--dark-soft, #dce4f7);
+    }
+
+    @media (max-width: 899px) {
+        .hero-cert {
+            margin-top: 24px;
+            padding: 20px;
+        }
+    }
+
+    /* Pricing: the badge and the subtitle now say different things, so the
+       badge reads as a quiet note rather than a second headline. */
+    .pricing-badge {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        background: transparent;
+        border: 1px solid var(--color-base-300);
+        color: var(--color-base-content);
+        padding: 4px 10px;
+        border-radius: var(--ui-radius-tag);
+    }
+
+    /* Form success — one quiet line instead of an emoji headline */
+    .form-success-title {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--color-success);
+        margin: 0 0 8px;
+    }
+}
+
+@layer components {
+    .hero-cert-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-bottom: 16px;
+        border: 1px solid var(--ui-hairline);
+        border-radius: var(--ui-radius-control);
+        color: var(--dark-accent, #f4b740);
+    }
+
+    .hero-cert-mark svg {
+        display: block;
     }
 }
