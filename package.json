@@ -5,8 +5,9 @@
   "scripts": {
     "css": "tailwindcss -i src/app.css -o css/app.css --minify",
     "css:watch": "tailwindcss -i src/app.css -o css/app.css --watch",
-    "build": "npm run css && npm run stamp",
-    "stamp": "python3 scripts/stamp-assets.py"
+    "build": "npm run css && npm run stamp && npm run facts",
+    "stamp": "python3 scripts/stamp-assets.py",
+    "facts": "python3 scripts/check-facts.py"
   },
   "repository": {
     "type": "git",

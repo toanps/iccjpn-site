@@ -187,10 +187,49 @@
       "summary": "技能実習制度に代わる新たな「育成就労制度」の施行日が 2027年4月1日 に正式決定しました。2026年4月15日から監理支援機関の許可申請受付が開始され、9月1日から育成就労計画の認定申請が可能になります。3年間で特定技能1号水準の技能・日本語能力を目指す制度で、「物流倉庫」「リネンサプライ」「資源循環」の3分野が新たに追加されました。 出典：出入国在留管理庁／厚生労働省"
     }
   ],
+  "track_record": {
+    "as_of": "2026-12",
+    "source": "https://iccjpn.com/#track-record",
+    "items": [
+      {
+        "key": "placements",
+        "value": 250,
+        "display": "250名以上",
+        "label": "人材紹介実績",
+        "label_en": "people placed with Japanese employers",
+        "scope": "職業紹介による紹介・入社実績の累計"
+      },
+      {
+        "key": "registered",
+        "value": 300,
+        "display": "300名以上",
+        "label": "登録人材数",
+        "label_en": "workers registered in the talent pool",
+        "scope": "登録ベース（在籍・稼働中に限らない）"
+      },
+      {
+        "key": "dispatched",
+        "value": 15,
+        "display": "15名以上",
+        "label": "派遣実績",
+        "label_en": "workers dispatched since the haken licence",
+        "scope": "労働者派遣事業の稼働実績。2026年12月開始"
+      },
+      {
+        "key": "partner_schools",
+        "value": 25,
+        "display": "25校以上",
+        "label": "連携日本語学校",
+        "label_en": "partner Japanese-language schools",
+        "scope": "大阪府内を中心とする連携校"
+      }
+    ]
+  },
   "machine_readable": {
     "llms_txt": "https://iccjpn.com/llms.txt",
     "llms_full_txt": "https://iccjpn.com/llms-full.txt",
     "company_json": "https://iccjpn.com/data/company.json",
+    "facts_json": "https://iccjpn.com/data/facts.json",
     "site_json": "https://iccjpn.com/data/site.json",
     "atom_feed": "https://iccjpn.com/feed.xml",
     "sitemap": "https://iccjpn.com/sitemap.xml"

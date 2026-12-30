@@ -983,10 +983,10 @@
         box-shadow: none;
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 1100px) {
         .home-hero .hero-content {
             display: grid;
-            grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+            grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
             column-gap: clamp(2rem, 4vw, 3.5rem);
             row-gap: clamp(1.5rem, 3vw, 2rem);
             align-items: center;
@@ -1006,15 +1006,6 @@
         .home-hero .hero-stats {
             grid-column: 1 / -1;
             grid-row: 2;
-        }
-
-        /* The certificate is its own column; it must not keep the stacked
-           top margin that the mobile layout needs. */
-        .hero-cert {
-            grid-column: 2;
-            grid-row: 1;
-            margin: 0;
-            align-self: center;
         }
     }
 
@@ -1215,101 +1206,56 @@
 }
 
 /* --------------------------------------------------------------------------
-   Hero licence certificate — replaces the cartoon hero illustration.
-   The signature: a 1px steel-blue fold rule with a 6px 45° tick.
-   Content is the two already-published licence numbers; nothing new.
+   Hero illustration — the cartoon with the four baked-in questions
+   (「外国人は本当に仕事できる？」 "can foreigners really do the job?" and
+   friends). Its speech bubbles are transparent with black set type, so it can
+   only sit on a light plate; on the navy hero it gets a white paper card with
+   the same panel radius as every other raised surface.
    -------------------------------------------------------------------------- */
 @layer components {
-    .hero-cert {
+    .home-hero .hero-image {
         position: relative;
-        margin: 0;
-        padding: 24px;
-        border: 1px solid var(--ui-hairline);
-        border-radius: var(--ui-radius-panel);
-        background: var(--ui-navy-raised);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    /* the fold line */
-    .hero-cert::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: 1px;
-        background: linear-gradient(
-            to bottom,
-            rgba(255, 255, 255, 0.32) 0 24px,
-            rgba(255, 255, 255, 0.10) 24px 100%
-        );
-    }
-
-    .hero-cert::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 24px;
-        width: 6px;
-        height: 1px;
-        background: rgba(255, 255, 255, 0.6);
-        transform: rotate(-45deg);
-        transform-origin: left center;
-    }
-
-    .hero-cert-label {
-        font-size: 13px;
-        font-weight: 500;
-        letter-spacing: 0.02em;
-        color: var(--dark-soft, #dce4f7);
-        margin: 0 0 16px;
-    }
-
-    .hero-cert-list {
-        display: grid;
-        gap: 16px;
-        margin: 0;
+        margin: 24px 0 0;
         padding: 0;
-        list-style: none;
+        border-radius: var(--ui-radius-panel);
+        border: 1px solid var(--ui-hairline);
+        background: #ffffff;
+        overflow: hidden;
+        box-shadow: none;
     }
 
-    .hero-cert-list li {
-        display: grid;
-        gap: 4px;
-        padding-top: 16px;
-        border-top: 1px solid var(--ui-hairline);
+    .home-hero .hero-image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        border-radius: 0;
     }
 
-    .hero-cert-list li:first-child {
-        padding-top: 0;
-        border-top: 0;
+    /* Phones get the plate edge to edge: the cartoon's questions are baked
+       into the pixels, so the only lever that makes them legible is giving the
+       image every pixel of width the viewport has. */
+    @media (max-width: 640px) {
+        .home-hero .hero-image {
+            margin-left: -18px;
+            margin-right: -18px;
+            border-radius: 0;
+            border-left: 0;
+            border-right: 0;
+        }
     }
 
-    .hero-cert-type {
-        font-size: 13px;
-        color: var(--dark-soft, #dce4f7);
-    }
-
-    .hero-cert-no {
-        font-size: 20px;
-        font-weight: 500;
-        line-height: 1.3;
-        color: var(--ui-figure);
-        font-variant-numeric: tabular-nums;
-    }
-
-    .hero-cert-issuer {
-        margin: 16px 0 0;
-        padding-top: 16px;
-        border-top: 1px solid var(--ui-hairline);
-        font-size: 13px;
-        color: var(--dark-soft, #dce4f7);
-    }
-
-    @media (max-width: 899px) {
-        .hero-cert {
-            margin-top: 24px;
-            padding: 20px;
+    /* Between 560px and 899px the plate sits in a narrow column and the baked
+       bubble type falls to ~9px. Below 900px the layout is stacked anyway, so
+       run it full width and let the questions stay readable. */
+    @media (max-width: 1099px) {
+        .home-hero .hero-image {
+            width: auto;
+            margin-left: -18px;
+            margin-right: -18px;
+            border-radius: 0;
+            border-left: 0;
+            border-right: 0;
         }
     }
 
@@ -1336,20 +1282,3 @@
     }
 }
 
-@layer components {
-    .hero-cert-mark {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        margin-bottom: 16px;
-        border: 1px solid var(--ui-hairline);
-        border-radius: var(--ui-radius-control);
-        color: var(--dark-accent, #f4b740);
-    }
-
-    .hero-cert-mark svg {
-        display: block;
-    }
-}

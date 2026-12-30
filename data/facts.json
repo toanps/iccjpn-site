@@ -1,0 +1,59 @@
+{
+  "$comment": "Canonical company facts. Hand-maintained, like data/company.json. Anything derived from these numbers (page copy, og/twitter descriptions, llms.txt, data/site.json) must agree with this file; scripts/check-facts.py enforces it on every build.",
+  "updated": "2026-12-30",
+  "track_record": {
+    "as_of": "2026-12",
+    "source_page": "/#track-record",
+    "items": [
+      {
+        "key": "placements",
+        "value": 250,
+        "suffix_ja": "名以上",
+        "label_ja": "人材紹介実績",
+        "label_en": "people placed with Japanese employers",
+        "label_vi": "người lao động đã được giới thiệu",
+        "scope": "職業紹介による紹介・入社実績の累計"
+      },
+      {
+        "key": "registered",
+        "value": 300,
+        "suffix_ja": "名以上",
+        "label_ja": "登録人材数",
+        "label_en": "workers registered in the talent pool",
+        "label_vi": "người lao động trong nguồn dữ liệu",
+        "scope": "登録ベース（在籍・稼働中に限らない）"
+      },
+      {
+        "key": "dispatched",
+        "value": 15,
+        "suffix_ja": "名以上",
+        "label_ja": "派遣実績",
+        "label_en": "workers dispatched since the haken licence",
+        "label_vi": "người lao động đã được phái cử",
+        "scope": "労働者派遣事業の稼働実績。2026年12月開始"
+      },
+      {
+        "key": "partner_schools",
+        "value": 25,
+        "suffix_ja": "校以上",
+        "label_ja": "連携日本語学校",
+        "label_en": "partner Japanese-language schools",
+        "label_vi": "trường tiếng Nhật liên kết",
+        "scope": "大阪府内を中心とする連携校"
+      }
+    ]
+  },
+  "hero_stats": [
+    { "value": "250", "unit_ja": "名", "label_ja": "紹介実績", "label_en": "people placed" },
+    { "value": "日常会話", "unit_ja": "レベル", "label_ja": "日本語能力", "label_en": "conversational Japanese level required" },
+    { "value": "25", "unit_ja": "万円", "label_ja": "初期費用", "label_en": "initial fee ¥250,000" }
+  ],
+  "pricing": {
+    "placement_initial_jpy": 250000,
+    "placement_monthly_jpy": 20000,
+    "placement_months": 12,
+    "tax": "excluded",
+    "success_only": true,
+    "offshore_hourly_jpy": 3000
+  }
+}

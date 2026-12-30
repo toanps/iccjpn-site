@@ -29,6 +29,8 @@ PAGES = [
     ("news.html", "/news", "最新ニュース", "Immigration and foreign-employment policy updates"),
 ]
 
+FACTS = json.loads((ROOT / "data" / "facts.json").read_text(encoding="utf-8"))
+
 TAG_RE = re.compile(r"<[^>]+>")
 SCRIPT_RE = re.compile(r"<(script|style)[^>]*>.*?</\1>", re.S | re.I)
 
@@ -189,10 +191,26 @@ def build_site_json(items: list[dict]) -> dict:
             {"path": path, "title": title, "description": desc} for _, path, title, desc in PAGES
         ],
         "news": items,
+        "track_record": {
+            "as_of": FACTS["track_record"]["as_of"],
+            "source": f"{BASE}{FACTS['track_record']['source_page']}",
+            "items": [
+                {
+                    "key": it["key"],
+                    "value": it["value"],
+                    "display": f"{it['value']}{it['suffix_ja']}",
+                    "label": it["label_ja"],
+                    "label_en": it["label_en"],
+                    "scope": it["scope"],
+                }
+                for it in FACTS["track_record"]["items"]
+            ],
+        },
         "machine_readable": {
             "llms_txt": f"{BASE}/llms.txt",
             "llms_full_txt": f"{BASE}/llms-full.txt",
             "company_json": f"{BASE}/data/company.json",
+            "facts_json": f"{BASE}/data/facts.json",
             "site_json": f"{BASE}/data/site.json",
             "atom_feed": f"{BASE}/feed.xml",
             "sitemap": f"{BASE}/sitemap.xml",

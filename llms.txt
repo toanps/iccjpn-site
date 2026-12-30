@@ -31,6 +31,16 @@
 - オフショアITチーム組成・運用支援 — offshore IT team build and operations support (Vietnam-based teams)
 - 人材派遣（労働者派遣）— worker dispatching: foreign part-time staff for food processing, bento/souzai manufacturing
 
+## Track record（実績 · as of 2026-12）
+
+- 人材紹介実績 (people placed with Japanese employers): 250名以上 — 職業紹介による紹介・入社実績の累計
+- 登録人材数 (workers registered in the talent pool): 300名以上 — 登録ベース（在籍・稼働中に限らない）
+- 派遣実績 (workers dispatched since the haken licence): 15名以上 — 労働者派遣事業の稼働実績。2026年12月開始
+- 連携日本語学校 (partner Japanese-language schools): 25校以上 — 大阪府内を中心とする連携校
+
+Machine-readable copy: https://iccjpn.com/data/site.json (`company.track_record`)
+Canonical source: https://iccjpn.com/data/facts.json
+
 ## Pricing（料金）
 
 - Placement: ¥250,000 initial + ¥20,000/month for 12 months (tax excluded). Success-based only; no upfront fee before placement.
