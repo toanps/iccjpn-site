@@ -31,8 +31,8 @@ SITE_ROOT = Path(os.environ.get("ICC_SITE_ROOT", Path.home() / "projects/iccjpn-
 NEWS_HTML = SITE_ROOT / "news.html"
 LLM_URL = os.environ.get("ICC_NEWS_LLM_URL", "http://127.0.0.1:20128/v1/chat/completions")
 LLM_KEY = os.environ.get("ICC_NEWS_LLM_KEY", "not-needed")
-MODEL = os.environ.get("ICC_NEWS_MODEL", "gemini/gemini-3.8-flash")
-FALLBACK_MODEL = os.environ.get("ICC_NEWS_FALLBACK_MODEL", "bestsep")
+MODEL = os.environ.get("ICC_NEWS_MODEL", "bestsep")
+FALLBACK_MODEL = os.environ.get("ICC_NEWS_FALLBACK_MODEL", "coder")
 MAX_ITEMS_TOTAL = int(os.environ.get("ICC_NEWS_MAX_TOTAL_KEEP", "20"))
 MAX_NEW_PER_RUN = int(os.environ.get("ICC_NEWS_MAX_NEW_PER_RUN", "3"))
 # Max age a news item can have (months). Applied to NEW items only — historical
@@ -316,7 +316,9 @@ def synthesise_news(research_raw: dict) -> tuple[list[dict], dict]:
     #   is returning HTTP 503.
     # Attempt 2: 9router combo bestsep (sur/deepseek-v4.1-flash + sur/glm-5.3-flash).
     # Attempt 3: crow agent default model (coder).
-    synth_models = [MODEL, FALLBACK_MODEL, "coder"]
+    synth_models = [MODEL]
+    if FALLBACK_MODEL and FALLBACK_MODEL != MODEL:
+        synth_models.append(FALLBACK_MODEL)
     used_model = None
     for attempt in range(len(synth_models)):
         if time.monotonic() >= synthesis_deadline:
